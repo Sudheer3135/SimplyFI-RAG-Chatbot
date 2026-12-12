@@ -1,5 +1,7 @@
 # RAG Dataset Chatbot — UT Dallas Student FAQ
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://simplyfi-rag-chatbot.streamlit.app/)
+
 A Retrieval-Augmented Generation (RAG) chatbot that answers questions **only** from a supplied
 dataset. When the dataset does not contain the answer, it replies:
 
@@ -7,7 +9,8 @@ dataset. When the dataset does not contain the answer, it replies:
 
 Built by **Sudheer Simhadri** for the SimplyFI Softech India Pvt. Ltd. AI/ML Trainee technical assessment.
 
-**Live demo:** https://simplyfi-rag-chatbot.streamlit.app/ (Streamlit Community Cloud). If the app has been idle it may show a wake-up button and take about a minute to start.
+> [!TIP]
+> **Live demo: [simplyfi-rag-chatbot.streamlit.app](https://simplyfi-rag-chatbot.streamlit.app/)**: try it in the browser, no setup needed. If the app has been idle, click the wake-up button and allow about a minute to start.
 
 ![Answer with sources and similarity scores](docs/screenshots/02_answer_with_sources.png)
 
