@@ -44,6 +44,10 @@ class LLMError(RuntimeError):
     """Raised when the LLM cannot be reached or returns an unusable response."""
 
 
+class LLMRateLimitError(LLMError):
+    """Groq's rate limit for the requested model was reached."""
+
+
 @dataclass(frozen=True)
 class LLMResponse:
     text: str
@@ -124,7 +128,7 @@ class GroqLLM:
                 include_reasoning=False,
             )
         except RateLimitError as exc:
-            raise LLMError(rate_limit_message(str(exc), model)) from exc
+            raise LLMRateLimitError(rate_limit_message(str(exc), model)) from exc
         except GroqError as exc:
             raise LLMError(f"Groq request failed: {exc}") from exc
 

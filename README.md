@@ -7,6 +7,8 @@ dataset. When the dataset does not contain the answer, it replies:
 
 Built by **Sudheer Simhadri** for the SimplyFI Softech India Pvt. Ltd. AI/ML Trainee technical assessment.
 
+**Live demo:** https://simplyfi-rag-chatbot.streamlit.app/ (Streamlit Community Cloud). If the app has been idle it may show a wake-up button and take about a minute to start.
+
 ![Answer with sources and similarity scores](docs/screenshots/02_answer_with_sources.png)
 
 ---
@@ -353,5 +355,6 @@ SimplyFI-RAG-Chatbot/
   rule is the main guard. Adjust it with the sidebar slider if needed. For files too large to send
   whole, questions that need every row ("how many candidates know Python?", "who has the most
   experience?") can only be answered from the top-k records; the answer then says so.
-- **Groq free tier** has rate limits. If many questions are asked quickly, requests may be retried or
-  fail with a clear error message in the chat.
+- **Groq free tier** has rate limits (per minute and per day, per model). If the selected model reaches
+  its limit, the app retries the question once with the other model and says so under the answer; if
+  both are limited, the chat shows a clear "try again later" message.

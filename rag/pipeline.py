@@ -32,6 +32,7 @@ from rag.llm import (
     SYSTEM_PROMPT,
     GroqLLM,
     LLMError,
+    LLMRateLimitError,
     build_user_message,
     extract_citations,
     format_context,
@@ -64,6 +65,8 @@ class RAGAnswer:
     latency_s: float = 0.0
     uncited: bool = False              # answered without citing any record
     whole_dataset: bool = False        # every chunk of the dataset was sent to the LLM
+    rate_limited: bool = False         # the error was the model's rate limit
+    fallback_from: str | None = None   # model that was rate-limited before this answer's model was used
     error: str | None = None
 
     @property
@@ -232,6 +235,7 @@ class RAGPipeline:
             response = llm.generate(SYSTEM_PROMPT, user_message, model)
         except LLMError as exc:
             result.status, result.error = "error", str(exc)
+            result.rate_limited = isinstance(exc, LLMRateLimitError)
             result.answer = f"Sorry, the language model could not be reached: {exc}"
             result.latency_s = time.perf_counter() - start
             return result

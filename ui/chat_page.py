@@ -275,6 +275,8 @@ def render_answer(result: RAGAnswer) -> None:
             with tab:
                 st.text(r.chunk.text)
 
+    if result.fallback_from:
+        st.caption(f"{result.fallback_from} had reached its Groq rate limit, so {result.model} answered instead.")
     meta = []
     if result.refusal_stage == "retrieval":
         meta.append("no LLM call")
@@ -377,8 +379,19 @@ elif question:
         st.markdown(escape_markdown(question))
     with st.chat_message("assistant", avatar=BOT_AVATAR):
         with st.spinner("Searching the dataset and generating a grounded answer…"):
-            result = pipeline.answer(question, groq_llm(api_key), model=model, top_k=top_k,
-                                     min_similarity=min_similarity, whole_dataset_max_words=whole_max_words)
+            options = dict(top_k=top_k, min_similarity=min_similarity, whole_dataset_max_words=whole_max_words)
+            result = pipeline.answer(question, groq_llm(api_key), model=model, **options)
+            # If the chosen model has reached its Groq rate limit, try the other model once
+            # so the user still gets a grounded answer. The answer says which model was used.
+            if result.rate_limited:
+                for other in available_models(api_key)[0]:
+                    if other == model:
+                        continue
+                    retry = pipeline.answer(question, groq_llm(api_key), model=other, **options)
+                    if retry.status != "error":
+                        retry.fallback_from = model
+                        result = retry
+                        break
         render_answer(result)
     st.session_state.messages.append({"role": "assistant", "result": result})
     st.rerun()

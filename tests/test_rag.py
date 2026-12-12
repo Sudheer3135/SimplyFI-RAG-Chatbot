@@ -293,3 +293,14 @@ def test_rate_limit_message_is_readable_and_hides_account_details():
     msg = rate_limit_message(raw, "openai/gpt-oss-120b")
     assert "daily token limit" in msg and "about 6 minutes" in msg and "another model" in msg
     assert "org_" not in msg
+
+
+def test_rate_limit_is_reported_as_such(pipeline):
+    from rag.llm import LLMRateLimitError
+
+    class LimitedLLM:
+        def generate(self, system_prompt, user_message, model):
+            raise LLMRateLimitError("limit reached")
+
+    result = pipeline.answer("Where is the Parking Office?", LimitedLLM())
+    assert result.status == "error" and result.rate_limited
