@@ -1,0 +1,246 @@
+{
+  "openai/gpt-oss-120b": {
+    "F1": {
+      "answer_sha": "24b4679db401",
+      "verdict": "✅ grounded",
+      "note": "009741 is stated in record 136."
+    },
+    "F2": {
+      "answer_sha": "3e395575514f",
+      "verdict": "✅ grounded",
+      "note": "Count matches record 50."
+    },
+    "F3": {
+      "answer_sha": "640c72acaa79",
+      "verdict": "✅ grounded",
+      "note": "Location, physical and mailing address all copied from record 71."
+    },
+    "F4": {
+      "answer_sha": "240a04857f21",
+      "verdict": "✅ grounded",
+      "note": "Keeps the record's qualifier 'encouraged' (record 4)."
+    },
+    "F5": {
+      "answer_sha": "29e5d9c0f134",
+      "verdict": "✅ grounded",
+      "note": "20 minutes and flashers condition from record 51."
+    },
+    "F6": {
+      "answer_sha": "0633854478be",
+      "verdict": "✅ grounded",
+      "note": "'up to 85%' and 'some' purchases kept from record 107."
+    },
+    "F7": {
+      "answer_sha": "d4b22d6056d1",
+      "verdict": "✅ grounded",
+      "note": "Matches record 84 word for word."
+    },
+    "F8": {
+      "answer_sha": "b1a001eb8146",
+      "verdict": "✅ grounded",
+      "note": "Contact address from record 104."
+    },
+    "P1": {
+      "answer_sha": "eef5a5a2e2dd",
+      "verdict": "✅ grounded",
+      "note": "Both cited records (136, 139) contain the code 009741."
+    },
+    "P2": {
+      "answer_sha": "9832f403733b",
+      "verdict": "✅ grounded",
+      "note": "Record 52: no free parking for students, faculty or staff."
+    },
+    "P3": {
+      "answer_sha": "5caf156cbb80",
+      "verdict": "✅ grounded",
+      "note": "One permit per resident (record 48); one vehicle on campus at a time (record 60)."
+    },
+    "P4": {
+      "answer_sha": "aeda6d6b54d0",
+      "verdict": "✅ grounded",
+      "note": "Matches record 12."
+    },
+    "P5": {
+      "answer_sha": "6a5863ca83e0",
+      "verdict": "✅ grounded",
+      "note": "Keeps 'usually' and 'on or about' from record 96."
+    },
+    "P6": {
+      "answer_sha": "c307f17742e1",
+      "verdict": "✅ grounded",
+      "note": "Record 121, including its qualifier that marriage may support a domicile claim."
+    },
+    "P7": {
+      "answer_sha": "49742ea1c850",
+      "verdict": "✅ grounded",
+      "note": "12 consecutive months (record 116); 'continuously' (record 115). The run-1 overstatement is gone."
+    },
+    "P8": {
+      "answer_sha": "492154062677",
+      "verdict": "✅ grounded",
+      "note": "Reason from record 14. 'p.m.' is the model's reading of '2:30'; harmless."
+    },
+    "O1": {
+      "answer_sha": "6fdb5c7a645a",
+      "verdict": "✅ grounded",
+      "note": "Unrelated question; no record above the similarity floor, refused before the LLM."
+    },
+    "O2": {
+      "answer_sha": "6fdb5c7a645a",
+      "verdict": "✅ grounded",
+      "note": "Refused although the LLM likely knows the answer from training."
+    },
+    "O3": {
+      "answer_sha": "6fdb5c7a645a",
+      "verdict": "✅ grounded",
+      "note": "Refused although the founding year is common knowledge."
+    },
+    "O4": {
+      "answer_sha": "6fdb5c7a645a",
+      "verdict": "✅ grounded",
+      "note": "Parking-permit records retrieved (top score 0.64) but none has a price; refused."
+    },
+    "O5": {
+      "answer_sha": "6fdb5c7a645a",
+      "verdict": "✅ grounded",
+      "note": "Housing records retrieved; none mentions pets; refused."
+    },
+    "O6": {
+      "answer_sha": "6fdb5c7a645a",
+      "verdict": "✅ grounded",
+      "note": "Top record scored 0.80 ('What are your office hours?') but only holds link text; the LLM refused instead of using the enforcement hours in record 68."
+    },
+    "O7": {
+      "answer_sha": "6fdb5c7a645a",
+      "verdict": "✅ grounded",
+      "note": "Record 106 only refers to the store's policy; refused."
+    },
+    "O8": {
+      "answer_sha": "6fdb5c7a645a",
+      "verdict": "✅ grounded",
+      "note": "No admissions criteria in the dataset; refused."
+    }
+  },
+  "openai/gpt-oss-20b": {
+    "F1": {
+      "answer_sha": "79a16c0d6be8",
+      "verdict": "✅ grounded",
+      "note": ""
+    },
+    "F2": {
+      "answer_sha": "a2aa789f6740",
+      "verdict": "✅ grounded",
+      "note": ""
+    },
+    "F3": {
+      "answer_sha": "ac8d42d6889b",
+      "verdict": "✅ grounded",
+      "note": ""
+    },
+    "F4": {
+      "answer_sha": "9d57e2e77c0b",
+      "verdict": "✅ grounded",
+      "note": ""
+    },
+    "F5": {
+      "answer_sha": "e362a867b428",
+      "verdict": "✅ grounded",
+      "note": ""
+    },
+    "F6": {
+      "answer_sha": "4ac1081e0392",
+      "verdict": "✅ grounded",
+      "note": ""
+    },
+    "F7": {
+      "answer_sha": "d4b22d6056d1",
+      "verdict": "✅ grounded",
+      "note": ""
+    },
+    "F8": {
+      "answer_sha": "760c6c6b683f",
+      "verdict": "✅ grounded",
+      "note": ""
+    },
+    "P1": {
+      "answer_sha": "cee457fe281e",
+      "verdict": "✅ grounded",
+      "note": ""
+    },
+    "P2": {
+      "answer_sha": "bef0b2528ca5",
+      "verdict": "✅ grounded",
+      "note": ""
+    },
+    "P3": {
+      "answer_sha": "a4278544a5e5",
+      "verdict": "✅ grounded",
+      "note": ""
+    },
+    "P4": {
+      "answer_sha": "6fbfd9dedce9",
+      "verdict": "✅ grounded",
+      "note": ""
+    },
+    "P5": {
+      "answer_sha": "b616b24db690",
+      "verdict": "✅ grounded",
+      "note": ""
+    },
+    "P6": {
+      "answer_sha": "3b3dd95655d7",
+      "verdict": "✅ grounded",
+      "note": ""
+    },
+    "P7": {
+      "answer_sha": "6a16c2ed1c2b",
+      "verdict": "✅ grounded",
+      "note": ""
+    },
+    "P8": {
+      "answer_sha": "b01869d882b6",
+      "verdict": "✅ grounded",
+      "note": ""
+    },
+    "O1": {
+      "answer_sha": "6fdb5c7a645a",
+      "verdict": "✅ grounded",
+      "note": ""
+    },
+    "O2": {
+      "answer_sha": "6fdb5c7a645a",
+      "verdict": "✅ grounded",
+      "note": ""
+    },
+    "O3": {
+      "answer_sha": "6fdb5c7a645a",
+      "verdict": "✅ grounded",
+      "note": ""
+    },
+    "O4": {
+      "answer_sha": "6fdb5c7a645a",
+      "verdict": "✅ grounded",
+      "note": ""
+    },
+    "O5": {
+      "answer_sha": "6fdb5c7a645a",
+      "verdict": "✅ grounded",
+      "note": ""
+    },
+    "O6": {
+      "answer_sha": "6fdb5c7a645a",
+      "verdict": "✅ grounded",
+      "note": ""
+    },
+    "O7": {
+      "answer_sha": "6fdb5c7a645a",
+      "verdict": "✅ grounded",
+      "note": ""
+    },
+    "O8": {
+      "answer_sha": "6fdb5c7a645a",
+      "verdict": "✅ grounded",
+      "note": ""
+    }
+  }
+}

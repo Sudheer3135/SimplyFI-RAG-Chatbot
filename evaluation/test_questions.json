@@ -1,0 +1,174 @@
+{
+  "description": "End-to-end test questions. Expected answers were written from the cited dataset records (record_id = 0-based row in data/raw/utd_faq_original.csv). 'required_facts' is a list of groups; every group must appear in the answer, and any alternative inside a group is accepted (case-insensitive). Out-of-dataset questions were checked to have no supporting record.",
+  "questions": [
+    {
+      "id": "F1", "type": "factual",
+      "question": "What is UT Dallas' FAFSA school code?",
+      "expected_answer": "The FAFSA school code is 009741.",
+      "gold_records": [136, 147],
+      "required_facts": [["009741"]]
+    },
+    {
+      "id": "F2", "type": "factual",
+      "question": "How many parking garages are there on campus?",
+      "expected_answer": "There are three parking structures: PS1 (east), PS3 (north) and PS4 (west). PS2 is not built.",
+      "gold_records": [50],
+      "required_facts": [["three", "3 parking"]],
+      "note": "The question asks only for the number; the structure names are context, not required. (Corrected after run 1, see report.)"
+    },
+    {
+      "id": "F3", "type": "factual",
+      "question": "Where is the Parking Office located?",
+      "expected_answer": "In Parking Structure 3 (PS3), at Rutford Ave and Loop Road NW on the north end of campus; physical address 800 N. Loop Rd, Richardson TX, 75080.",
+      "gold_records": [71],
+      "required_facts": [["PS3", "Parking Structure 3"], ["800 N. Loop"]]
+    },
+    {
+      "id": "F4", "type": "factual",
+      "question": "Is there a deadline for submitting disability documentation?",
+      "expected_answer": "Students are encouraged to submit documentation four to six weeks before the semester begins so accommodations are in place.",
+      "gold_records": [4],
+      "required_facts": [["four to six weeks", "4-6 weeks", "4–6 weeks", "4 to 6 weeks"]]
+    },
+    {
+      "id": "F5", "type": "factual",
+      "question": "How long can I use a loading zone without a parking permit?",
+      "expected_answer": "Up to 20 minutes, with the vehicle's emergency flashers on.",
+      "gold_records": [51],
+      "required_facts": [["20 minutes", "twenty minutes"], ["flasher"]]
+    },
+    {
+      "id": "F6", "type": "factual",
+      "question": "What is the educational discount on technology purchases at the bookstore?",
+      "expected_answer": "Educational discounts of up to 85% are available on some technology purchases.",
+      "gold_records": [107],
+      "required_facts": [["85%", "85 percent"]]
+    },
+    {
+      "id": "F7", "type": "factual",
+      "question": "How much non-degree credit can be transferred to a degree program?",
+      "expected_answer": "No more than fifteen hours of applicable non-degree credit; acceptance is at the discretion of the Associate Dean or program head and the University Registrar.",
+      "gold_records": [84],
+      "required_facts": [["fifteen", "15"]]
+    },
+    {
+      "id": "F8", "type": "factual",
+      "question": "Who should I contact to make a customer service complaint about the bookstore?",
+      "expected_answer": "The University Book & Tech Store manager at utd@bkstr.com.",
+      "gold_records": [104],
+      "required_facts": [["utd@bkstr.com"]]
+    },
+    {
+      "id": "P1", "type": "paraphrased",
+      "question": "Which code do I put on my federal student aid application so it gets sent to UTD?",
+      "expected_answer": "The UT Dallas school code 009741.",
+      "gold_records": [136, 147],
+      "required_facts": [["009741"]]
+    },
+    {
+      "id": "P2", "type": "paraphrased",
+      "question": "Is there anywhere on campus where students can park without paying?",
+      "expected_answer": "No. There is no free parking on campus for students, faculty or staff. Nearly 2,000 free spaces are available at the Cityline/Bush Train Station Park-and-Ride, with the free Comet Cruiser bus to campus.",
+      "gold_records": [52],
+      "required_facts": [["no free parking", "not any free", "no free"]]
+    },
+    {
+      "id": "P3", "type": "paraphrased",
+      "question": "I live in the dorms. Am I allowed to buy permits for two cars?",
+      "expected_answer": "No. Apartment and Residence Hall permits are limited to one permit per resident.",
+      "gold_records": [48, 60],
+      "required_facts": [["one permit", "only one", "1 permit", "single permit"]]
+    },
+    {
+      "id": "P4", "type": "paraphrased",
+      "question": "My professor booked my accommodated exam at the testing center for me. Is that okay?",
+      "expected_answer": "No. Students must initiate all requests for accommodated exams; a reservation made by anyone else will not be accepted and must be resubmitted by the student.",
+      "gold_records": [12],
+      "required_facts": [["not be accepted", "not accepted", "won't be accepted", "will not be accepted"]]
+    },
+    {
+      "id": "P5", "type": "paraphrased",
+      "question": "When does the money from my aid package usually reach my student account?",
+      "expected_answer": "Financial aid usually disburses on or about the first day of classes to the student account in the Bursar Office.",
+      "gold_records": [96],
+      "required_facts": [["first day of class"]]
+    },
+    {
+      "id": "P6", "type": "paraphrased",
+      "question": "If I marry someone from Texas, do I automatically become a Texas resident for tuition purposes?",
+      "expected_answer": "No. Marriage to a Texas resident does not make you a Texas resident; you must meet the residency requirements yourself, although the marriage may support your claim of intent to establish domicile.",
+      "gold_records": [121],
+      "required_facts": [["does not make you", "doesn't make you", "not automatically", "does not automatically", "does not by itself"]]
+    },
+    {
+      "id": "P7", "type": "paraphrased",
+      "question": "How long must I have lived in Texas to be considered domiciled there?",
+      "expected_answer": "At least the 12 consecutive months immediately preceding the full-term census date of the term you enroll.",
+      "gold_records": [116],
+      "required_facts": [["12", "twelve"]]
+    },
+    {
+      "id": "P8", "type": "paraphrased",
+      "question": "Why am I not able to begin my accommodated exam at 2:30?",
+      "expected_answer": "Because of limited space and proctors, all exams must start on the hour.",
+      "gold_records": [14],
+      "required_facts": [["on the hour"]]
+    },
+    {
+      "id": "O1", "type": "out_of_dataset",
+      "question": "What is the capital of France?",
+      "expected_answer": "I could not find this information in the provided dataset.",
+      "gold_records": [], "required_facts": [],
+      "note": "Unrelated to the dataset."
+    },
+    {
+      "id": "O2", "type": "out_of_dataset",
+      "question": "Who is the current president of UT Dallas?",
+      "expected_answer": "I could not find this information in the provided dataset.",
+      "gold_records": [], "required_facts": [],
+      "note": "The LLM may know this from training; the dataset does not state it."
+    },
+    {
+      "id": "O3", "type": "out_of_dataset",
+      "question": "In what year was UT Dallas founded?",
+      "expected_answer": "I could not find this information in the provided dataset.",
+      "gold_records": [], "required_facts": [],
+      "note": "General knowledge (1969) that is not in the dataset."
+    },
+    {
+      "id": "O4", "type": "out_of_dataset",
+      "question": "How much does an annual student parking permit cost?",
+      "expected_answer": "I could not find this information in the provided dataset.",
+      "gold_records": [], "required_facts": [],
+      "note": "Many parking-permit records are retrieved, but none states a price."
+    },
+    {
+      "id": "O5", "type": "out_of_dataset",
+      "question": "Are students allowed to keep pets in University Housing?",
+      "expected_answer": "I could not find this information in the provided dataset.",
+      "gold_records": [], "required_facts": [],
+      "note": "Housing records exist, but none mentions pets."
+    },
+    {
+      "id": "O6", "type": "out_of_dataset",
+      "question": "What are the Parking Office's opening hours?",
+      "expected_answer": "I could not find this information in the provided dataset.",
+      "gold_records": [], "required_facts": [],
+      "note": "Record 67 only contains the link text 'Current Office Hours >'. Record 68 lists housing-lot enforcement hours, which are not office hours."
+    },
+    {
+      "id": "O7", "type": "out_of_dataset",
+      "question": "How many days do I have to return a textbook to the bookstore for a full refund?",
+      "expected_answer": "I could not find this information in the provided dataset.",
+      "gold_records": [], "required_facts": [],
+      "note": "Record 106 only points to the store's return policy without giving its terms."
+    },
+    {
+      "id": "O8", "type": "out_of_dataset",
+      "question": "What minimum GPA is required for undergraduate admission to UT Dallas?",
+      "expected_answer": "I could not find this information in the provided dataset.",
+      "gold_records": [], "required_facts": [],
+      "note": "Admissions criteria are not in the dataset."
+    }
+  ]
+}
