@@ -99,9 +99,11 @@ def build_chunks(
 
         windows = split_into_windows(row.content, max_words, overlap_words)
         for part, window in enumerate(windows, start=1):
-            body = f"{schema.content_label}: {window}"
+            # Without a content label (several "column: value" lines) the text is used as is.
+            label = schema.content_label
             if len(windows) > 1:
-                body = f"{schema.content_label} (part {part} of {len(windows)}): {window}"
+                label = f"{label} (part {part} of {len(windows)})".strip()
+            body = f"{label}: {window}" if label else window
             chunks.append(
                 Chunk(
                     chunk_id=len(chunks),

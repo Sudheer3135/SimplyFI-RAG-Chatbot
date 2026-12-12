@@ -1,7 +1,15 @@
 ## Test history: what failed first and what was changed
 
-The results above are from **run 2**. Run 1 used the same questions and is kept in
-`evaluation/results/answer_eval_run1.json`.
+The results above are from **run 3**. Earlier runs used the same questions and are kept in
+`evaluation/results/answer_eval_run1.json` and `evaluation/results/answer_eval_run2.json`.
+
+**Why run 3:** improving uploaded-dataset accuracy changed the prompt for every dataset.
+The user message now says how much of the dataset the context holds, and prompt rule 9
+asks the model to say so when a question that needs every record (a count of matching
+records, a complete list, "the most …") is answered from only some of them. Because this
+also reaches the built-in dataset, the full test was run again on both models: 24/24 each,
+as in run 2, with the same refusal stages. 23 answers were worded differently, so each was
+reviewed again by hand against its cited records (verdicts and notes are in the table).
 
 | | Factual | Paraphrased | Out-of-dataset | Overall |
 |---|---|---|---|---|
@@ -27,7 +35,7 @@ The manual review of run 1 also found an issue that the automatic check had pass
    through the census date". Record 116 only says continued presence *may lend support* to a
    claim. **Fix:** a general prompt rule was added: keep the records' qualifiers
    ("may", "usually", "encouraged", "up to") and do not turn supporting information into
-   requirements. In run 2 the P7 answer states only the 12-month requirement.
+   requirements. In runs 2 and 3 the P7 answer states only the 12-month requirement.
 
 No test was removed, and the questions and expected answers did not change between runs.
 The test questions do not appear anywhere in the chatbot code or prompt.

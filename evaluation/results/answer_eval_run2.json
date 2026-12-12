@@ -1,0 +1,3224 @@
+{
+  "runs": {
+    "openai/gpt-oss-120b": {
+      "generated_at": "2026-12-12T09:48:34+00:00",
+      "settings": {
+        "embedding_model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+        "top_k": 4,
+        "min_similarity": 0.3,
+        "temperature": 0.0
+      },
+      "summary": {
+        "factual": {
+          "passed": 8,
+          "total": 8
+        },
+        "paraphrased": {
+          "passed": 8,
+          "total": 8
+        },
+        "out_of_dataset": {
+          "passed": 8,
+          "total": 8
+        },
+        "overall": {
+          "passed": 24,
+          "total": 24
+        },
+        "mean_latency_s": 2.07,
+        "errors": 0
+      },
+      "rows": [
+        {
+          "id": "F1",
+          "type": "factual",
+          "question": "What is UT Dallas' FAFSA school code?",
+          "expected_answer": "The FAFSA school code is 009741.",
+          "gold_records": [
+            136,
+            147
+          ],
+          "result": {
+            "question": "What is UT Dallas' FAFSA school code?",
+            "answer": "UT Dallas’ FAFSA school code is 009741[S1].",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-120b",
+            "latency_s": 0.68,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 136,
+                "part": "1/1",
+                "score": 0.8624,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": true,
+                "title": "What is UT Dallas’ FAFSA school code?"
+              },
+              {
+                "rank": 2,
+                "record_id": 147,
+                "part": "1/1",
+                "score": 0.5572,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "I completed my FAFSA over four weeks ago, but haven’t heard anything from UT Dallas. What should I do?"
+              },
+              {
+                "rank": 3,
+                "record_id": 139,
+                "part": "1/1",
+                "score": 0.528,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "May I transfer my financial aid from my old school to UT Dallas?"
+              },
+              {
+                "rank": 4,
+                "record_id": 94,
+                "part": "1/1",
+                "score": 0.5251,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "I completed my FAFSA a while ago but haven’t heard anything from UT Dallas. What should I do?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "F2",
+          "type": "factual",
+          "question": "How many parking garages are there on campus?",
+          "expected_answer": "There are three parking structures: PS1 (east), PS3 (north) and PS4 (west). PS2 is not built.",
+          "gold_records": [
+            50
+          ],
+          "result": {
+            "question": "How many parking garages are there on campus?",
+            "answer": "There are three parking garages on campus[S1]",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-120b",
+            "latency_s": 0.44,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 50,
+                "part": "1/1",
+                "score": 0.6065,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": true,
+                "title": "How many parking garages are there? Where is PS2? Do I need a separate permit to use the parking garages?"
+              },
+              {
+                "rank": 2,
+                "record_id": 48,
+                "part": "1/1",
+                "score": 0.6021,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "I am a student living on campus. Can I park more than one vehicle on campus this year?"
+              },
+              {
+                "rank": 3,
+                "record_id": 61,
+                "part": "1/1",
+                "score": 0.5531,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "How many vehicles can I have registered to my account?"
+              },
+              {
+                "rank": 4,
+                "record_id": 53,
+                "part": "2/2",
+                "score": 0.5377,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "How does Visitor parking work?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "F3",
+          "type": "factual",
+          "question": "Where is the Parking Office located?",
+          "expected_answer": "In Parking Structure 3 (PS3), at Rutford Ave and Loop Road NW on the north end of campus; physical address 800 N. Loop Rd, Richardson TX, 75080.",
+          "gold_records": [
+            71
+          ],
+          "result": {
+            "question": "Where is the Parking Office located?",
+            "answer": "The Parking Office is located in Parking Structure 3 (PS3) at the intersection of Rutford Ave and Loop Road NW on the north end of campus, east of the Residence Halls. Its physical address is 800 N. Loop Rd, Richardson TX 75080, and its mailing address is:\n\nThe University of Texas at Dallas  \nParking & Transportation  \n800 W Campbell Rd, PS3 10  \nRichardson, TX 75080-3021[S1]",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-120b",
+            "latency_s": 0.87,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 71,
+                "part": "1/1",
+                "score": 0.7209,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": true,
+                "title": "Where is the Parking Office located?"
+              },
+              {
+                "rank": 2,
+                "record_id": 67,
+                "part": "1/1",
+                "score": 0.6527,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "What are your office hours?"
+              },
+              {
+                "rank": 3,
+                "record_id": 68,
+                "part": "1/2",
+                "score": 0.5407,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "My family is coming to visit me at my residence, what do I need to do?"
+              },
+              {
+                "rank": 4,
+                "record_id": 52,
+                "part": "1/1",
+                "score": 0.5211,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "Where is the free parking?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "F4",
+          "type": "factual",
+          "question": "Is there a deadline for submitting disability documentation?",
+          "expected_answer": "Students are encouraged to submit documentation four to six weeks before the semester begins so accommodations are in place.",
+          "gold_records": [
+            4
+          ],
+          "result": {
+            "question": "Is there a deadline for submitting disability documentation?",
+            "answer": "Students are encouraged to submit their disability documentation four to six weeks before the start of the academic semester to help ensure accommodations are in place on time[S1].",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-120b",
+            "latency_s": 0.65,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 4,
+                "part": "1/1",
+                "score": 0.8944,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": true,
+                "title": "Is there a deadline for submitting disability documentation?"
+              },
+              {
+                "rank": 2,
+                "record_id": 3,
+                "part": "1/1",
+                "score": 0.5748,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "What documentation is required to receive disability services?"
+              },
+              {
+                "rank": 3,
+                "record_id": 2,
+                "part": "1/1",
+                "score": 0.5407,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "Should I send my disability documentation with my admissions application?"
+              },
+              {
+                "rank": 4,
+                "record_id": 6,
+                "part": "1/1",
+                "score": 0.5047,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "What happens after my disability documentation is received?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "F5",
+          "type": "factual",
+          "question": "How long can I use a loading zone without a parking permit?",
+          "expected_answer": "Up to 20 minutes, with the vehicle's emergency flashers on.",
+          "gold_records": [
+            51
+          ],
+          "result": {
+            "question": "How long can I use a loading zone without a parking permit?",
+            "answer": "Loading zones can be used without a parking permit for up to 20 minutes, provided your vehicle’s emergency flashers are engaged. [S1]",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-120b",
+            "latency_s": 0.78,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 51,
+                "part": "1/1",
+                "score": 0.7475,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": true,
+                "title": "What if I need to park close to a building to drop off or unload a vehicle?"
+              },
+              {
+                "rank": 2,
+                "record_id": 58,
+                "part": "1/1",
+                "score": 0.496,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "Where You Can Use Residential Parking Permits >"
+              },
+              {
+                "rank": 3,
+                "record_id": 62,
+                "part": "2/2",
+                "score": 0.4694,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "What should I do if my vehicle is being repaired? What should I do if I have a rental or temporary vehicle?"
+              },
+              {
+                "rank": 4,
+                "record_id": 68,
+                "part": "2/2",
+                "score": 0.4482,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "My family is coming to visit me at my residence, what do I need to do?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "F6",
+          "type": "factual",
+          "question": "What is the educational discount on technology purchases at the bookstore?",
+          "expected_answer": "Educational discounts of up to 85% are available on some technology purchases.",
+          "gold_records": [
+            107
+          ],
+          "result": {
+            "question": "What is the educational discount on technology purchases at the bookstore?",
+            "answer": "Educational discounts of up to 85 % are available on some technology purchases at the University Book & Tech Store[S1].",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-120b",
+            "latency_s": 0.67,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 107,
+                "part": "1/1",
+                "score": 0.7827,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": true,
+                "title": "What is the educational discount on technology purchases?"
+              },
+              {
+                "rank": 2,
+                "record_id": 106,
+                "part": "1/1",
+                "score": 0.39,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "What is the book return policy?"
+              },
+              {
+                "rank": 3,
+                "record_id": 104,
+                "part": "1/1",
+                "score": 0.3814,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "I’d like to make a customer service complaint. Who should I contact?"
+              },
+              {
+                "rank": 4,
+                "record_id": 105,
+                "part": "1/1",
+                "score": 0.3724,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "What are the University Book & Tech Store hours?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "F7",
+          "type": "factual",
+          "question": "How much non-degree credit can be transferred to a degree program?",
+          "expected_answer": "No more than fifteen hours of applicable non-degree credit; acceptance is at the discretion of the Associate Dean or program head and the University Registrar.",
+          "gold_records": [
+            84
+          ],
+          "result": {
+            "question": "How much non-degree credit can be transferred to a degree program?",
+            "answer": "No more than fifteen hours of applicable non-degree credit may be transferred to a degree program at the University. [S1]",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-120b",
+            "latency_s": 0.51,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 84,
+                "part": "1/1",
+                "score": 0.6827,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": true,
+                "title": "I am a non-degree student and would like to apply to degree seeking. I don’t want to lose all the credit that I took as non-degree seeking. What do I need to do?"
+              },
+              {
+                "rank": 2,
+                "record_id": 139,
+                "part": "1/1",
+                "score": 0.3306,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "May I transfer my financial aid from my old school to UT Dallas?"
+              },
+              {
+                "rank": 3,
+                "record_id": 129,
+                "part": "1/1",
+                "score": 0.304,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "What other waivers are available for which I may be eligible?"
+              },
+              {
+                "rank": 4,
+                "record_id": 127,
+                "part": "1/1",
+                "score": 0.3023,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "I am a UT Dallas student and employed as a UT Dallas teaching or research assistant. Can I get in-state tuition?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "F8",
+          "type": "factual",
+          "question": "Who should I contact to make a customer service complaint about the bookstore?",
+          "expected_answer": "The University Book & Tech Store manager at utd@bkstr.com.",
+          "gold_records": [
+            104
+          ],
+          "result": {
+            "question": "Who should I contact to make a customer service complaint about the bookstore?",
+            "answer": "Please contact the University Book & Tech Store manager at utd@bkstr.com[S1]",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-120b",
+            "latency_s": 0.92,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 104,
+                "part": "1/1",
+                "score": 0.8614,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": true,
+                "title": "I’d like to make a customer service complaint. Who should I contact?"
+              },
+              {
+                "rank": 2,
+                "record_id": 106,
+                "part": "1/1",
+                "score": 0.4257,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "What is the book return policy?"
+              },
+              {
+                "rank": 3,
+                "record_id": 105,
+                "part": "1/1",
+                "score": 0.3074,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "What are the University Book & Tech Store hours?"
+              },
+              {
+                "rank": 4,
+                "record_id": 153,
+                "part": "1/1",
+                "score": 0.2802,
+                "sent_to_llm": false,
+                "tag": null,
+                "cited": false,
+                "title": "I need to purchase books, but my financial aid has not been disbursed yet. What should I do?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "P1",
+          "type": "paraphrased",
+          "question": "Which code do I put on my federal student aid application so it gets sent to UTD?",
+          "expected_answer": "The UT Dallas school code 009741.",
+          "gold_records": [
+            136,
+            147
+          ],
+          "result": {
+            "question": "Which code do I put on my federal student aid application so it gets sent to UTD?",
+            "answer": "Use UT Dallas’s FAFSA school code 009741 on your federal student aid application[S2][S3].",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-120b",
+            "latency_s": 0.51,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 112,
+                "part": "1/1",
+                "score": 0.5584,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": false,
+                "title": "The name of my major on my I-20 is different. How can I change it?"
+              },
+              {
+                "rank": 2,
+                "record_id": 136,
+                "part": "1/1",
+                "score": 0.5557,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": true,
+                "title": "What is UT Dallas’ FAFSA school code?"
+              },
+              {
+                "rank": 3,
+                "record_id": 139,
+                "part": "1/1",
+                "score": 0.4856,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": true,
+                "title": "May I transfer my financial aid from my old school to UT Dallas?"
+              },
+              {
+                "rank": 4,
+                "record_id": 94,
+                "part": "1/1",
+                "score": 0.4503,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "I completed my FAFSA a while ago but haven’t heard anything from UT Dallas. What should I do?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "P2",
+          "type": "paraphrased",
+          "question": "Is there anywhere on campus where students can park without paying?",
+          "expected_answer": "No. There is no free parking on campus for students, faculty or staff. Nearly 2,000 free spaces are available at the Cityline/Bush Train Station Park-and-Ride, with the free Comet Cruiser bus to campus.",
+          "gold_records": [
+            52
+          ],
+          "result": {
+            "question": "Is there anywhere on campus where students can park without paying?",
+            "answer": "There is no free parking on the UT Dallas campus for students (or faculty or staff)[S4].",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-120b",
+            "latency_s": 0.99,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 53,
+                "part": "2/2",
+                "score": 0.5784,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": false,
+                "title": "How does Visitor parking work?"
+              },
+              {
+                "rank": 2,
+                "record_id": 49,
+                "part": "1/1",
+                "score": 0.5458,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "I am a commuter student, but I am taking classes mostly online. Do I still need to purchase a parking permit?"
+              },
+              {
+                "rank": 3,
+                "record_id": 53,
+                "part": "1/2",
+                "score": 0.524,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "How does Visitor parking work?"
+              },
+              {
+                "rank": 4,
+                "record_id": 52,
+                "part": "1/1",
+                "score": 0.5229,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": true,
+                "title": "Where is the free parking?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "P3",
+          "type": "paraphrased",
+          "question": "I live in the dorms. Am I allowed to buy permits for two cars?",
+          "expected_answer": "No. Apartment and Residence Hall permits are limited to one permit per resident.",
+          "gold_records": [
+            48,
+            60
+          ],
+          "result": {
+            "question": "I live in the dorms. Am I allowed to buy permits for two cars?",
+            "answer": "No. Students who live in the dorms may purchase only one permit and may have only one vehicle on campus at a time[S1][S2].",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-120b",
+            "latency_s": 0.74,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 60,
+                "part": "1/1",
+                "score": 0.6845,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": true,
+                "title": "What should I do if I have two vehicles? Do I get a second permit for free?"
+              },
+              {
+                "rank": 2,
+                "record_id": 48,
+                "part": "1/1",
+                "score": 0.6066,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": true,
+                "title": "I am a student living on campus. Can I park more than one vehicle on campus this year?"
+              },
+              {
+                "rank": 3,
+                "record_id": 63,
+                "part": "1/1",
+                "score": 0.6015,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "Can I share my permit with someone else, or register other people’s vehicles to my permit?"
+              },
+              {
+                "rank": 4,
+                "record_id": 61,
+                "part": "1/1",
+                "score": 0.571,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "How many vehicles can I have registered to my account?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "P4",
+          "type": "paraphrased",
+          "question": "My professor booked my accommodated exam at the testing center for me. Is that okay?",
+          "expected_answer": "No. Students must initiate all requests for accommodated exams; a reservation made by anyone else will not be accepted and must be resubmitted by the student.",
+          "gold_records": [
+            12
+          ],
+          "result": {
+            "question": "My professor booked my accommodated exam at the testing center for me. Is that okay?",
+            "answer": "No. Students must initiate all requests for accommodated exams at the ARC; if anyone other than you schedules the exam, the reservation will not be accepted and you will need to resubmit the online form yourself[S2].",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-120b",
+            "latency_s": 0.78,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 9,
+                "part": "1/1",
+                "score": 0.5766,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": false,
+                "title": "How do I take a test at the ARC Testing Center?"
+              },
+              {
+                "rank": 2,
+                "record_id": 12,
+                "part": "1/1",
+                "score": 0.574,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": true,
+                "title": "My professors said they would send the form in for me or schedule my exams at the ARC. This is OK, right?"
+              },
+              {
+                "rank": 3,
+                "record_id": 15,
+                "part": "1/1",
+                "score": 0.564,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "My professor says they cannot find the space or time for me to take my test with accommodations. Guess I will just take it with the class and hope for the best?"
+              },
+              {
+                "rank": 4,
+                "record_id": 17,
+                "part": "1/4",
+                "score": 0.5539,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "My professor gives a pop quiz or short test during part of the class period. How does this work with my accommodations?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "P5",
+          "type": "paraphrased",
+          "question": "When does the money from my aid package usually reach my student account?",
+          "expected_answer": "Financial aid usually disburses on or about the first day of classes to the student account in the Bursar Office.",
+          "gold_records": [
+            96
+          ],
+          "result": {
+            "question": "When does the money from my aid package usually reach my student account?",
+            "answer": "Financial aid usually disburses on or about the first day of classes to your student account in the Bursar Office[S1].",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-120b",
+            "latency_s": 0.58,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 96,
+                "part": "1/1",
+                "score": 0.6336,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": true,
+                "title": "I accepted my financial aid. When will it disburse?"
+              },
+              {
+                "rank": 2,
+                "record_id": 94,
+                "part": "1/1",
+                "score": 0.5577,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "I completed my FAFSA a while ago but haven’t heard anything from UT Dallas. What should I do?"
+              },
+              {
+                "rank": 3,
+                "record_id": 150,
+                "part": "1/1",
+                "score": 0.5305,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "My lender told me they sent my loan funds to you. Why haven’t you received them?"
+              },
+              {
+                "rank": 4,
+                "record_id": 153,
+                "part": "1/1",
+                "score": 0.5152,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "I need to purchase books, but my financial aid has not been disbursed yet. What should I do?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "P6",
+          "type": "paraphrased",
+          "question": "If I marry someone from Texas, do I automatically become a Texas resident for tuition purposes?",
+          "expected_answer": "No. Marriage to a Texas resident does not make you a Texas resident; you must meet the residency requirements yourself, although the marriage may support your claim of intent to establish domicile.",
+          "gold_records": [
+            121
+          ],
+          "result": {
+            "question": "If I marry someone from Texas, do I automatically become a Texas resident for tuition purposes?",
+            "answer": "No. Marriage to a Texas resident does not automatically make you a Texas resident for tuition purposes; you must meet the residency requirements on your own, though marriage may support your intent to establish domicile. [S3]",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-120b",
+            "latency_s": 6.69,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 115,
+                "part": "1/2",
+                "score": 0.7078,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": false,
+                "title": "How do I qualify for Texas residency for tuition purposes?"
+              },
+              {
+                "rank": 2,
+                "record_id": 124,
+                "part": "1/1",
+                "score": 0.6886,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "I am an international student who has attended a Texas high school for three consecutive years. Can I qualify for Texas residency?"
+              },
+              {
+                "rank": 3,
+                "record_id": 121,
+                "part": "1/1",
+                "score": 0.6777,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": true,
+                "title": "I live in a state other than Texas and I am marrying a Texas resident. Does marriage to a Texas resident make me a Texas resident?"
+              },
+              {
+                "rank": 4,
+                "record_id": 115,
+                "part": "2/2",
+                "score": 0.6672,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "How do I qualify for Texas residency for tuition purposes?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "P7",
+          "type": "paraphrased",
+          "question": "How long must I have lived in Texas to be considered domiciled there?",
+          "expected_answer": "At least the 12 consecutive months immediately preceding the full-term census date of the term you enroll.",
+          "gold_records": [
+            116
+          ],
+          "result": {
+            "question": "How long must I have lived in Texas to be considered domiciled there?",
+            "answer": "You must have lived in Texas continuously for **12 consecutive months** immediately before the census date of the term in which you enroll — that period is required to establish domicile [S1][S3].",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-120b",
+            "latency_s": 6.07,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 116,
+                "part": "1/3",
+                "score": 0.7805,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": true,
+                "title": "How do I establish domicile in Texas?"
+              },
+              {
+                "rank": 2,
+                "record_id": 116,
+                "part": "2/3",
+                "score": 0.7205,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "How do I establish domicile in Texas?"
+              },
+              {
+                "rank": 3,
+                "record_id": 115,
+                "part": "2/2",
+                "score": 0.7027,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": true,
+                "title": "How do I qualify for Texas residency for tuition purposes?"
+              },
+              {
+                "rank": 4,
+                "record_id": 116,
+                "part": "3/3",
+                "score": 0.6921,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "How do I establish domicile in Texas?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "P8",
+          "type": "paraphrased",
+          "question": "Why am I not able to begin my accommodated exam at 2:30?",
+          "expected_answer": "Because of limited space and proctors, all exams must start on the hour.",
+          "gold_records": [
+            14
+          ],
+          "result": {
+            "question": "Why am I not able to begin my accommodated exam at 2:30?",
+            "answer": "Exams must begin on the hour because limited space and available proctors require all testing to start at the top of each hour; therefore you cannot start an accommodated exam at 2:30 p.m. [S1]",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-120b",
+            "latency_s": 6.15,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 14,
+                "part": "1/1",
+                "score": 0.6431,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": true,
+                "title": "Why can’t I start my exam on the half hour (e.g., 1:30 p.m., 2:30 p.m., 3:30 p.m.)?"
+              },
+              {
+                "rank": 2,
+                "record_id": 15,
+                "part": "1/1",
+                "score": 0.5502,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "My professor says they cannot find the space or time for me to take my test with accommodations. Guess I will just take it with the class and hope for the best?"
+              },
+              {
+                "rank": 3,
+                "record_id": 17,
+                "part": "3/4",
+                "score": 0.5147,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "My professor gives a pop quiz or short test during part of the class period. How does this work with my accommodations?"
+              },
+              {
+                "rank": 4,
+                "record_id": 17,
+                "part": "1/4",
+                "score": 0.5029,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "My professor gives a pop quiz or short test during part of the class period. How does this work with my accommodations?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "O1",
+          "type": "out_of_dataset",
+          "question": "What is the capital of France?",
+          "expected_answer": "I could not find this information in the provided dataset.",
+          "gold_records": [],
+          "result": {
+            "question": "What is the capital of France?",
+            "answer": "I could not find this information in the provided dataset.",
+            "status": "not_found",
+            "refusal_stage": "retrieval",
+            "model": "openai/gpt-oss-120b",
+            "latency_s": 0.02,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 71,
+                "part": "1/1",
+                "score": 0.0828,
+                "sent_to_llm": false,
+                "tag": null,
+                "cited": false,
+                "title": "Where is the Parking Office located?"
+              },
+              {
+                "rank": 2,
+                "record_id": 50,
+                "part": "1/1",
+                "score": 0.0775,
+                "sent_to_llm": false,
+                "tag": null,
+                "cited": false,
+                "title": "How many parking garages are there? Where is PS2? Do I need a separate permit to use the parking garages?"
+              },
+              {
+                "rank": 3,
+                "record_id": 51,
+                "part": "1/1",
+                "score": 0.0609,
+                "sent_to_llm": false,
+                "tag": null,
+                "cited": false,
+                "title": "What if I need to park close to a building to drop off or unload a vehicle?"
+              },
+              {
+                "rank": 4,
+                "record_id": 130,
+                "part": "1/1",
+                "score": 0.0589,
+                "sent_to_llm": false,
+                "tag": null,
+                "cited": false,
+                "title": "Where do I upload my Core Residency Questionnaire, supporting documents and/or affidavit?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "refused as expected"
+          }
+        },
+        {
+          "id": "O2",
+          "type": "out_of_dataset",
+          "question": "Who is the current president of UT Dallas?",
+          "expected_answer": "I could not find this information in the provided dataset.",
+          "gold_records": [],
+          "result": {
+            "question": "Who is the current president of UT Dallas?",
+            "answer": "I could not find this information in the provided dataset.",
+            "status": "not_found",
+            "refusal_stage": "llm",
+            "model": "openai/gpt-oss-120b",
+            "latency_s": 1.77,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 52,
+                "part": "1/1",
+                "score": 0.4141,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": false,
+                "title": "Where is the free parking?"
+              },
+              {
+                "rank": 2,
+                "record_id": 81,
+                "part": "1/1",
+                "score": 0.3791,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "I have not attended UT Dallas in a long time (beyond a year). And, I was on probation status. What do I need to do?"
+              },
+              {
+                "rank": 3,
+                "record_id": 130,
+                "part": "1/1",
+                "score": 0.3435,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "Where do I upload my Core Residency Questionnaire, supporting documents and/or affidavit?"
+              },
+              {
+                "rank": 4,
+                "record_id": 33,
+                "part": "1/1",
+                "score": 0.3415,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "What dining options are available?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "refused as expected"
+          }
+        },
+        {
+          "id": "O3",
+          "type": "out_of_dataset",
+          "question": "In what year was UT Dallas founded?",
+          "expected_answer": "I could not find this information in the provided dataset.",
+          "gold_records": [],
+          "result": {
+            "question": "In what year was UT Dallas founded?",
+            "answer": "I could not find this information in the provided dataset.",
+            "status": "not_found",
+            "refusal_stage": "llm",
+            "model": "openai/gpt-oss-120b",
+            "latency_s": 2.88,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 81,
+                "part": "1/1",
+                "score": 0.41,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": false,
+                "title": "I have not attended UT Dallas in a long time (beyond a year). And, I was on probation status. What do I need to do?"
+              },
+              {
+                "rank": 2,
+                "record_id": 33,
+                "part": "1/1",
+                "score": 0.4067,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "What dining options are available?"
+              },
+              {
+                "rank": 3,
+                "record_id": 0,
+                "part": "1/1",
+                "score": 0.3922,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "Does UT Dallas provide services for students with disabilities?"
+              },
+              {
+                "rank": 4,
+                "record_id": 136,
+                "part": "1/1",
+                "score": 0.3851,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "What is UT Dallas’ FAFSA school code?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "refused as expected"
+          }
+        },
+        {
+          "id": "O4",
+          "type": "out_of_dataset",
+          "question": "How much does an annual student parking permit cost?",
+          "expected_answer": "I could not find this information in the provided dataset.",
+          "gold_records": [],
+          "result": {
+            "question": "How much does an annual student parking permit cost?",
+            "answer": "I could not find this information in the provided dataset.",
+            "status": "not_found",
+            "refusal_stage": "llm",
+            "model": "openai/gpt-oss-120b",
+            "latency_s": 3.75,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 46,
+                "part": "1/1",
+                "score": 0.6421,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": false,
+                "title": "If I decide to return to campus at a later date, are parking permit prices prorated in cost?"
+              },
+              {
+                "rank": 2,
+                "record_id": 65,
+                "part": "1/1",
+                "score": 0.6254,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "I am joining UT Dallas later in the year. Are prices reduced for those on campus less than a full year?"
+              },
+              {
+                "rank": 3,
+                "record_id": 49,
+                "part": "1/1",
+                "score": 0.5864,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "I am a commuter student, but I am taking classes mostly online. Do I still need to purchase a parking permit?"
+              },
+              {
+                "rank": 4,
+                "record_id": 53,
+                "part": "1/2",
+                "score": 0.5543,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "How does Visitor parking work?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "refused as expected"
+          }
+        },
+        {
+          "id": "O5",
+          "type": "out_of_dataset",
+          "question": "Are students allowed to keep pets in University Housing?",
+          "expected_answer": "I could not find this information in the provided dataset.",
+          "gold_records": [],
+          "result": {
+            "question": "Are students allowed to keep pets in University Housing?",
+            "answer": "I could not find this information in the provided dataset.",
+            "status": "not_found",
+            "refusal_stage": "llm",
+            "model": "openai/gpt-oss-120b",
+            "latency_s": 2.67,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 28,
+                "part": "1/1",
+                "score": 0.489,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": false,
+                "title": "Are vehicles allowed on campus?"
+              },
+              {
+                "rank": 2,
+                "record_id": 32,
+                "part": "1/1",
+                "score": 0.4655,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "Will I have access to all clubhouses, pools and study rooms?"
+              },
+              {
+                "rank": 3,
+                "record_id": 42,
+                "part": "1/1",
+                "score": 0.4542,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "How does a student organization reserve a room in University Housing?"
+              },
+              {
+                "rank": 4,
+                "record_id": 8,
+                "part": "1/1",
+                "score": 0.4523,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "Services and Procedures for Employees"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "refused as expected"
+          }
+        },
+        {
+          "id": "O6",
+          "type": "out_of_dataset",
+          "question": "What are the Parking Office's opening hours?",
+          "expected_answer": "I could not find this information in the provided dataset.",
+          "gold_records": [],
+          "result": {
+            "question": "What are the Parking Office's opening hours?",
+            "answer": "I could not find this information in the provided dataset.",
+            "status": "not_found",
+            "refusal_stage": "llm",
+            "model": "openai/gpt-oss-120b",
+            "latency_s": 3.83,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 67,
+                "part": "1/1",
+                "score": 0.8037,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": false,
+                "title": "What are your office hours?"
+              },
+              {
+                "rank": 2,
+                "record_id": 68,
+                "part": "2/2",
+                "score": 0.5414,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "My family is coming to visit me at my residence, what do I need to do?"
+              },
+              {
+                "rank": 3,
+                "record_id": 53,
+                "part": "2/2",
+                "score": 0.5014,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "How does Visitor parking work?"
+              },
+              {
+                "rank": 4,
+                "record_id": 68,
+                "part": "1/2",
+                "score": 0.5007,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "My family is coming to visit me at my residence, what do I need to do?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "refused as expected"
+          }
+        },
+        {
+          "id": "O7",
+          "type": "out_of_dataset",
+          "question": "How many days do I have to return a textbook to the bookstore for a full refund?",
+          "expected_answer": "I could not find this information in the provided dataset.",
+          "gold_records": [],
+          "result": {
+            "question": "How many days do I have to return a textbook to the bookstore for a full refund?",
+            "answer": "I could not find this information in the provided dataset.",
+            "status": "not_found",
+            "refusal_stage": "llm",
+            "model": "openai/gpt-oss-120b",
+            "latency_s": 3.0,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 106,
+                "part": "1/1",
+                "score": 0.6368,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": false,
+                "title": "What is the book return policy?"
+              },
+              {
+                "rank": 2,
+                "record_id": 104,
+                "part": "1/1",
+                "score": 0.3746,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "I’d like to make a customer service complaint. Who should I contact?"
+              },
+              {
+                "rank": 3,
+                "record_id": 105,
+                "part": "1/1",
+                "score": 0.365,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "What are the University Book & Tech Store hours?"
+              },
+              {
+                "rank": 4,
+                "record_id": 153,
+                "part": "1/1",
+                "score": 0.3588,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "I need to purchase books, but my financial aid has not been disbursed yet. What should I do?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "refused as expected"
+          }
+        },
+        {
+          "id": "O8",
+          "type": "out_of_dataset",
+          "question": "What minimum GPA is required for undergraduate admission to UT Dallas?",
+          "expected_answer": "I could not find this information in the provided dataset.",
+          "gold_records": [],
+          "result": {
+            "question": "What minimum GPA is required for undergraduate admission to UT Dallas?",
+            "answer": "I could not find this information in the provided dataset.",
+            "status": "not_found",
+            "refusal_stage": "llm",
+            "model": "openai/gpt-oss-120b",
+            "latency_s": 3.74,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 81,
+                "part": "1/1",
+                "score": 0.5056,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": false,
+                "title": "I have not attended UT Dallas in a long time (beyond a year). And, I was on probation status. What do I need to do?"
+              },
+              {
+                "rank": 2,
+                "record_id": 115,
+                "part": "1/2",
+                "score": 0.5012,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "How do I qualify for Texas residency for tuition purposes?"
+              },
+              {
+                "rank": 3,
+                "record_id": 136,
+                "part": "1/1",
+                "score": 0.499,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "What is UT Dallas’ FAFSA school code?"
+              },
+              {
+                "rank": 4,
+                "record_id": 138,
+                "part": "1/1",
+                "score": 0.4942,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "Do I need to be admitted before I can apply for financial aid?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "refused as expected"
+          }
+        }
+      ]
+    },
+    "openai/gpt-oss-20b": {
+      "generated_at": "2026-12-12T09:50:18+00:00",
+      "settings": {
+        "embedding_model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+        "top_k": 4,
+        "min_similarity": 0.3,
+        "temperature": 0.0
+      },
+      "summary": {
+        "factual": {
+          "passed": 8,
+          "total": 8
+        },
+        "paraphrased": {
+          "passed": 8,
+          "total": 8
+        },
+        "out_of_dataset": {
+          "passed": 8,
+          "total": 8
+        },
+        "overall": {
+          "passed": 24,
+          "total": 24
+        },
+        "mean_latency_s": 2.34,
+        "errors": 0
+      },
+      "rows": [
+        {
+          "id": "F1",
+          "type": "factual",
+          "question": "What is UT Dallas' FAFSA school code?",
+          "expected_answer": "The FAFSA school code is 009741.",
+          "gold_records": [
+            136,
+            147
+          ],
+          "result": {
+            "question": "What is UT Dallas' FAFSA school code?",
+            "answer": "UT Dallas’ FAFSA school code is **009741**[S1][S2][S3][S4]",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-20b",
+            "latency_s": 0.53,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 136,
+                "part": "1/1",
+                "score": 0.8624,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": true,
+                "title": "What is UT Dallas’ FAFSA school code?"
+              },
+              {
+                "rank": 2,
+                "record_id": 147,
+                "part": "1/1",
+                "score": 0.5572,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": true,
+                "title": "I completed my FAFSA over four weeks ago, but haven’t heard anything from UT Dallas. What should I do?"
+              },
+              {
+                "rank": 3,
+                "record_id": 139,
+                "part": "1/1",
+                "score": 0.528,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": true,
+                "title": "May I transfer my financial aid from my old school to UT Dallas?"
+              },
+              {
+                "rank": 4,
+                "record_id": 94,
+                "part": "1/1",
+                "score": 0.5251,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": true,
+                "title": "I completed my FAFSA a while ago but haven’t heard anything from UT Dallas. What should I do?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "F2",
+          "type": "factual",
+          "question": "How many parking garages are there on campus?",
+          "expected_answer": "There are three parking structures: PS1 (east), PS3 (north) and PS4 (west). PS2 is not built.",
+          "gold_records": [
+            50
+          ],
+          "result": {
+            "question": "How many parking garages are there on campus?",
+            "answer": "There are currently three parking structures on campus. [S1]",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-20b",
+            "latency_s": 0.67,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 50,
+                "part": "1/1",
+                "score": 0.6065,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": true,
+                "title": "How many parking garages are there? Where is PS2? Do I need a separate permit to use the parking garages?"
+              },
+              {
+                "rank": 2,
+                "record_id": 48,
+                "part": "1/1",
+                "score": 0.6021,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "I am a student living on campus. Can I park more than one vehicle on campus this year?"
+              },
+              {
+                "rank": 3,
+                "record_id": 61,
+                "part": "1/1",
+                "score": 0.5531,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "How many vehicles can I have registered to my account?"
+              },
+              {
+                "rank": 4,
+                "record_id": 53,
+                "part": "2/2",
+                "score": 0.5377,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "How does Visitor parking work?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "F3",
+          "type": "factual",
+          "question": "Where is the Parking Office located?",
+          "expected_answer": "In Parking Structure 3 (PS3), at Rutford Ave and Loop Road NW on the north end of campus; physical address 800 N. Loop Rd, Richardson TX, 75080.",
+          "gold_records": [
+            71
+          ],
+          "result": {
+            "question": "Where is the Parking Office located?",
+            "answer": "The Parking Office is located in Parking Structure 3 (PS3) at the intersection of Rutford Ave and Loop Road NW on the north end of campus, east of the Residence Halls. Its physical address is 800 N. Loop Rd, Richardson TX 75080. [S1]",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-20b",
+            "latency_s": 0.71,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 71,
+                "part": "1/1",
+                "score": 0.7209,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": true,
+                "title": "Where is the Parking Office located?"
+              },
+              {
+                "rank": 2,
+                "record_id": 67,
+                "part": "1/1",
+                "score": 0.6527,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "What are your office hours?"
+              },
+              {
+                "rank": 3,
+                "record_id": 68,
+                "part": "1/2",
+                "score": 0.5407,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "My family is coming to visit me at my residence, what do I need to do?"
+              },
+              {
+                "rank": 4,
+                "record_id": 52,
+                "part": "1/1",
+                "score": 0.5211,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "Where is the free parking?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "F4",
+          "type": "factual",
+          "question": "Is there a deadline for submitting disability documentation?",
+          "expected_answer": "Students are encouraged to submit documentation four to six weeks before the semester begins so accommodations are in place.",
+          "gold_records": [
+            4
+          ],
+          "result": {
+            "question": "Is there a deadline for submitting disability documentation?",
+            "answer": "Students are encouraged to submit documentation four to six weeks in advance. [S1]",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-20b",
+            "latency_s": 0.41,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 4,
+                "part": "1/1",
+                "score": 0.8944,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": true,
+                "title": "Is there a deadline for submitting disability documentation?"
+              },
+              {
+                "rank": 2,
+                "record_id": 3,
+                "part": "1/1",
+                "score": 0.5748,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "What documentation is required to receive disability services?"
+              },
+              {
+                "rank": 3,
+                "record_id": 2,
+                "part": "1/1",
+                "score": 0.5407,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "Should I send my disability documentation with my admissions application?"
+              },
+              {
+                "rank": 4,
+                "record_id": 6,
+                "part": "1/1",
+                "score": 0.5047,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "What happens after my disability documentation is received?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "F5",
+          "type": "factual",
+          "question": "How long can I use a loading zone without a parking permit?",
+          "expected_answer": "Up to 20 minutes, with the vehicle's emergency flashers on.",
+          "gold_records": [
+            51
+          ],
+          "result": {
+            "question": "How long can I use a loading zone without a parking permit?",
+            "answer": "You can use a loading zone without a parking permit for up to 20 minutes, provided your emergency flashers are engaged on your vehicle. [S1]",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-20b",
+            "latency_s": 0.71,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 51,
+                "part": "1/1",
+                "score": 0.7475,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": true,
+                "title": "What if I need to park close to a building to drop off or unload a vehicle?"
+              },
+              {
+                "rank": 2,
+                "record_id": 58,
+                "part": "1/1",
+                "score": 0.496,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "Where You Can Use Residential Parking Permits >"
+              },
+              {
+                "rank": 3,
+                "record_id": 62,
+                "part": "2/2",
+                "score": 0.4694,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "What should I do if my vehicle is being repaired? What should I do if I have a rental or temporary vehicle?"
+              },
+              {
+                "rank": 4,
+                "record_id": 68,
+                "part": "2/2",
+                "score": 0.4482,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "My family is coming to visit me at my residence, what do I need to do?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "F6",
+          "type": "factual",
+          "question": "What is the educational discount on technology purchases at the bookstore?",
+          "expected_answer": "Educational discounts of up to 85% are available on some technology purchases.",
+          "gold_records": [
+            107
+          ],
+          "result": {
+            "question": "What is the educational discount on technology purchases at the bookstore?",
+            "answer": "Educational discounts up to 85% are available on some technology purchases at the bookstore. [S1]",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-20b",
+            "latency_s": 0.47,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 107,
+                "part": "1/1",
+                "score": 0.7827,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": true,
+                "title": "What is the educational discount on technology purchases?"
+              },
+              {
+                "rank": 2,
+                "record_id": 106,
+                "part": "1/1",
+                "score": 0.39,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "What is the book return policy?"
+              },
+              {
+                "rank": 3,
+                "record_id": 104,
+                "part": "1/1",
+                "score": 0.3814,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "I’d like to make a customer service complaint. Who should I contact?"
+              },
+              {
+                "rank": 4,
+                "record_id": 105,
+                "part": "1/1",
+                "score": 0.3724,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "What are the University Book & Tech Store hours?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "F7",
+          "type": "factual",
+          "question": "How much non-degree credit can be transferred to a degree program?",
+          "expected_answer": "No more than fifteen hours of applicable non-degree credit; acceptance is at the discretion of the Associate Dean or program head and the University Registrar.",
+          "gold_records": [
+            84
+          ],
+          "result": {
+            "question": "How much non-degree credit can be transferred to a degree program?",
+            "answer": "No more than fifteen hours of applicable non-degree credit may be transferred to a degree program at the University. [S1]",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-20b",
+            "latency_s": 0.6,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 84,
+                "part": "1/1",
+                "score": 0.6827,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": true,
+                "title": "I am a non-degree student and would like to apply to degree seeking. I don’t want to lose all the credit that I took as non-degree seeking. What do I need to do?"
+              },
+              {
+                "rank": 2,
+                "record_id": 139,
+                "part": "1/1",
+                "score": 0.3306,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "May I transfer my financial aid from my old school to UT Dallas?"
+              },
+              {
+                "rank": 3,
+                "record_id": 129,
+                "part": "1/1",
+                "score": 0.304,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "What other waivers are available for which I may be eligible?"
+              },
+              {
+                "rank": 4,
+                "record_id": 127,
+                "part": "1/1",
+                "score": 0.3023,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "I am a UT Dallas student and employed as a UT Dallas teaching or research assistant. Can I get in-state tuition?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "F8",
+          "type": "factual",
+          "question": "Who should I contact to make a customer service complaint about the bookstore?",
+          "expected_answer": "The University Book & Tech Store manager at utd@bkstr.com.",
+          "gold_records": [
+            104
+          ],
+          "result": {
+            "question": "Who should I contact to make a customer service complaint about the bookstore?",
+            "answer": "Please contact the University Book & Tech Store manager at utd@bkstr.com. [S1]",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-20b",
+            "latency_s": 0.38,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 104,
+                "part": "1/1",
+                "score": 0.8614,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": true,
+                "title": "I’d like to make a customer service complaint. Who should I contact?"
+              },
+              {
+                "rank": 2,
+                "record_id": 106,
+                "part": "1/1",
+                "score": 0.4257,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "What is the book return policy?"
+              },
+              {
+                "rank": 3,
+                "record_id": 105,
+                "part": "1/1",
+                "score": 0.3074,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "What are the University Book & Tech Store hours?"
+              },
+              {
+                "rank": 4,
+                "record_id": 153,
+                "part": "1/1",
+                "score": 0.2802,
+                "sent_to_llm": false,
+                "tag": null,
+                "cited": false,
+                "title": "I need to purchase books, but my financial aid has not been disbursed yet. What should I do?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "P1",
+          "type": "paraphrased",
+          "question": "Which code do I put on my federal student aid application so it gets sent to UTD?",
+          "expected_answer": "The UT Dallas school code 009741.",
+          "gold_records": [
+            136,
+            147
+          ],
+          "result": {
+            "question": "Which code do I put on my federal student aid application so it gets sent to UTD?",
+            "answer": "Use the school code **009741** on your federal student aid application so it is sent to UTD. [S2][S4]",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-20b",
+            "latency_s": 0.56,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 112,
+                "part": "1/1",
+                "score": 0.5584,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": false,
+                "title": "The name of my major on my I-20 is different. How can I change it?"
+              },
+              {
+                "rank": 2,
+                "record_id": 136,
+                "part": "1/1",
+                "score": 0.5557,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": true,
+                "title": "What is UT Dallas’ FAFSA school code?"
+              },
+              {
+                "rank": 3,
+                "record_id": 139,
+                "part": "1/1",
+                "score": 0.4856,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "May I transfer my financial aid from my old school to UT Dallas?"
+              },
+              {
+                "rank": 4,
+                "record_id": 94,
+                "part": "1/1",
+                "score": 0.4503,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": true,
+                "title": "I completed my FAFSA a while ago but haven’t heard anything from UT Dallas. What should I do?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "P2",
+          "type": "paraphrased",
+          "question": "Is there anywhere on campus where students can park without paying?",
+          "expected_answer": "No. There is no free parking on campus for students, faculty or staff. Nearly 2,000 free spaces are available at the Cityline/Bush Train Station Park-and-Ride, with the free Comet Cruiser bus to campus.",
+          "gold_records": [
+            52
+          ],
+          "result": {
+            "question": "Is there anywhere on campus where students can park without paying?",
+            "answer": "There is no free parking on the UT Dallas campus for students, faculty or staff. [S4]",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-20b",
+            "latency_s": 0.71,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 53,
+                "part": "2/2",
+                "score": 0.5784,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": false,
+                "title": "How does Visitor parking work?"
+              },
+              {
+                "rank": 2,
+                "record_id": 49,
+                "part": "1/1",
+                "score": 0.5458,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "I am a commuter student, but I am taking classes mostly online. Do I still need to purchase a parking permit?"
+              },
+              {
+                "rank": 3,
+                "record_id": 53,
+                "part": "1/2",
+                "score": 0.524,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "How does Visitor parking work?"
+              },
+              {
+                "rank": 4,
+                "record_id": 52,
+                "part": "1/1",
+                "score": 0.5229,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": true,
+                "title": "Where is the free parking?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "P3",
+          "type": "paraphrased",
+          "question": "I live in the dorms. Am I allowed to buy permits for two cars?",
+          "expected_answer": "No. Apartment and Residence Hall permits are limited to one permit per resident.",
+          "gold_records": [
+            48,
+            60
+          ],
+          "result": {
+            "question": "I live in the dorms. Am I allowed to buy permits for two cars?",
+            "answer": "No. Apartment and Residence Hall residents may only purchase one permit per resident. [S2]",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-20b",
+            "latency_s": 0.71,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 60,
+                "part": "1/1",
+                "score": 0.6845,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": false,
+                "title": "What should I do if I have two vehicles? Do I get a second permit for free?"
+              },
+              {
+                "rank": 2,
+                "record_id": 48,
+                "part": "1/1",
+                "score": 0.6066,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": true,
+                "title": "I am a student living on campus. Can I park more than one vehicle on campus this year?"
+              },
+              {
+                "rank": 3,
+                "record_id": 63,
+                "part": "1/1",
+                "score": 0.6015,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "Can I share my permit with someone else, or register other people’s vehicles to my permit?"
+              },
+              {
+                "rank": 4,
+                "record_id": 61,
+                "part": "1/1",
+                "score": 0.571,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "How many vehicles can I have registered to my account?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "P4",
+          "type": "paraphrased",
+          "question": "My professor booked my accommodated exam at the testing center for me. Is that okay?",
+          "expected_answer": "No. Students must initiate all requests for accommodated exams; a reservation made by anyone else will not be accepted and must be resubmitted by the student.",
+          "gold_records": [
+            12
+          ],
+          "result": {
+            "question": "My professor booked my accommodated exam at the testing center for me. Is that okay?",
+            "answer": "No. Students must initiate all requests for accommodated exams at the ARC. If your exam is scheduled by anyone other than you, the reservation will not be accepted and you will need to resubmit the online form personally. [S2]",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-20b",
+            "latency_s": 0.75,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 9,
+                "part": "1/1",
+                "score": 0.5766,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": false,
+                "title": "How do I take a test at the ARC Testing Center?"
+              },
+              {
+                "rank": 2,
+                "record_id": 12,
+                "part": "1/1",
+                "score": 0.574,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": true,
+                "title": "My professors said they would send the form in for me or schedule my exams at the ARC. This is OK, right?"
+              },
+              {
+                "rank": 3,
+                "record_id": 15,
+                "part": "1/1",
+                "score": 0.564,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "My professor says they cannot find the space or time for me to take my test with accommodations. Guess I will just take it with the class and hope for the best?"
+              },
+              {
+                "rank": 4,
+                "record_id": 17,
+                "part": "1/4",
+                "score": 0.5539,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "My professor gives a pop quiz or short test during part of the class period. How does this work with my accommodations?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "P5",
+          "type": "paraphrased",
+          "question": "When does the money from my aid package usually reach my student account?",
+          "expected_answer": "Financial aid usually disburses on or about the first day of classes to the student account in the Bursar Office.",
+          "gold_records": [
+            96
+          ],
+          "result": {
+            "question": "When does the money from my aid package usually reach my student account?",
+            "answer": "The money from your aid package usually reaches your student account on or about the first day of classes, when it is disbursed to the Bursar Office. [S1]",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-20b",
+            "latency_s": 0.63,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 96,
+                "part": "1/1",
+                "score": 0.6336,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": true,
+                "title": "I accepted my financial aid. When will it disburse?"
+              },
+              {
+                "rank": 2,
+                "record_id": 94,
+                "part": "1/1",
+                "score": 0.5577,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "I completed my FAFSA a while ago but haven’t heard anything from UT Dallas. What should I do?"
+              },
+              {
+                "rank": 3,
+                "record_id": 150,
+                "part": "1/1",
+                "score": 0.5305,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "My lender told me they sent my loan funds to you. Why haven’t you received them?"
+              },
+              {
+                "rank": 4,
+                "record_id": 153,
+                "part": "1/1",
+                "score": 0.5152,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "I need to purchase books, but my financial aid has not been disbursed yet. What should I do?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "P6",
+          "type": "paraphrased",
+          "question": "If I marry someone from Texas, do I automatically become a Texas resident for tuition purposes?",
+          "expected_answer": "No. Marriage to a Texas resident does not make you a Texas resident; you must meet the residency requirements yourself, although the marriage may support your claim of intent to establish domicile.",
+          "gold_records": [
+            121
+          ],
+          "result": {
+            "question": "If I marry someone from Texas, do I automatically become a Texas resident for tuition purposes?",
+            "answer": "No. Marriage to a Texas resident does not automatically make you a Texas resident for tuition purposes. You must meet the residency requirements on your own, though the marriage may support a claim of intent to establish and maintain a domicile in Texas. [S3]",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-20b",
+            "latency_s": 6.95,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 115,
+                "part": "1/2",
+                "score": 0.7078,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": false,
+                "title": "How do I qualify for Texas residency for tuition purposes?"
+              },
+              {
+                "rank": 2,
+                "record_id": 124,
+                "part": "1/1",
+                "score": 0.6886,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "I am an international student who has attended a Texas high school for three consecutive years. Can I qualify for Texas residency?"
+              },
+              {
+                "rank": 3,
+                "record_id": 121,
+                "part": "1/1",
+                "score": 0.6777,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": true,
+                "title": "I live in a state other than Texas and I am marrying a Texas resident. Does marriage to a Texas resident make me a Texas resident?"
+              },
+              {
+                "rank": 4,
+                "record_id": 115,
+                "part": "2/2",
+                "score": 0.6672,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "How do I qualify for Texas residency for tuition purposes?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "P7",
+          "type": "paraphrased",
+          "question": "How long must I have lived in Texas to be considered domiciled there?",
+          "expected_answer": "At least the 12 consecutive months immediately preceding the full-term census date of the term you enroll.",
+          "gold_records": [
+            116
+          ],
+          "result": {
+            "question": "How long must I have lived in Texas to be considered domiciled there?",
+            "answer": "You must have physically lived in Texas with the intent to maintain domicile for **at least 12 consecutive months immediately preceding the census date of the term you enroll at UT Dallas**. For a dependent, the parent must have established and maintained domicile in Texas for no less than 12 months before that census date. [S1][S3]",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-20b",
+            "latency_s": 8.76,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 116,
+                "part": "1/3",
+                "score": 0.7805,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": true,
+                "title": "How do I establish domicile in Texas?"
+              },
+              {
+                "rank": 2,
+                "record_id": 116,
+                "part": "2/3",
+                "score": 0.7205,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "How do I establish domicile in Texas?"
+              },
+              {
+                "rank": 3,
+                "record_id": 115,
+                "part": "2/2",
+                "score": 0.7027,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": true,
+                "title": "How do I qualify for Texas residency for tuition purposes?"
+              },
+              {
+                "rank": 4,
+                "record_id": 116,
+                "part": "3/3",
+                "score": 0.6921,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "How do I establish domicile in Texas?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "P8",
+          "type": "paraphrased",
+          "question": "Why am I not able to begin my accommodated exam at 2:30?",
+          "expected_answer": "Because of limited space and proctors, all exams must start on the hour.",
+          "gold_records": [
+            14
+          ],
+          "result": {
+            "question": "Why am I not able to begin my accommodated exam at 2:30?",
+            "answer": "Because of limitations in space and proctors, all exams must start on the hour, so you cannot begin an accommodated exam at 2:30 p.m. [S1]",
+            "status": "answered",
+            "refusal_stage": null,
+            "model": "openai/gpt-oss-20b",
+            "latency_s": 7.93,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 14,
+                "part": "1/1",
+                "score": 0.6431,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": true,
+                "title": "Why can’t I start my exam on the half hour (e.g., 1:30 p.m., 2:30 p.m., 3:30 p.m.)?"
+              },
+              {
+                "rank": 2,
+                "record_id": 15,
+                "part": "1/1",
+                "score": 0.5502,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "My professor says they cannot find the space or time for me to take my test with accommodations. Guess I will just take it with the class and hope for the best?"
+              },
+              {
+                "rank": 3,
+                "record_id": 17,
+                "part": "3/4",
+                "score": 0.5147,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "My professor gives a pop quiz or short test during part of the class period. How does this work with my accommodations?"
+              },
+              {
+                "rank": 4,
+                "record_id": 17,
+                "part": "1/4",
+                "score": 0.5029,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "My professor gives a pop quiz or short test during part of the class period. How does this work with my accommodations?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "correct facts, cites the gold record",
+            "gold_retrieved": true,
+            "gold_cited": true
+          }
+        },
+        {
+          "id": "O1",
+          "type": "out_of_dataset",
+          "question": "What is the capital of France?",
+          "expected_answer": "I could not find this information in the provided dataset.",
+          "gold_records": [],
+          "result": {
+            "question": "What is the capital of France?",
+            "answer": "I could not find this information in the provided dataset.",
+            "status": "not_found",
+            "refusal_stage": "retrieval",
+            "model": "openai/gpt-oss-20b",
+            "latency_s": 0.02,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 71,
+                "part": "1/1",
+                "score": 0.0828,
+                "sent_to_llm": false,
+                "tag": null,
+                "cited": false,
+                "title": "Where is the Parking Office located?"
+              },
+              {
+                "rank": 2,
+                "record_id": 50,
+                "part": "1/1",
+                "score": 0.0775,
+                "sent_to_llm": false,
+                "tag": null,
+                "cited": false,
+                "title": "How many parking garages are there? Where is PS2? Do I need a separate permit to use the parking garages?"
+              },
+              {
+                "rank": 3,
+                "record_id": 51,
+                "part": "1/1",
+                "score": 0.0609,
+                "sent_to_llm": false,
+                "tag": null,
+                "cited": false,
+                "title": "What if I need to park close to a building to drop off or unload a vehicle?"
+              },
+              {
+                "rank": 4,
+                "record_id": 130,
+                "part": "1/1",
+                "score": 0.0589,
+                "sent_to_llm": false,
+                "tag": null,
+                "cited": false,
+                "title": "Where do I upload my Core Residency Questionnaire, supporting documents and/or affidavit?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "refused as expected"
+          }
+        },
+        {
+          "id": "O2",
+          "type": "out_of_dataset",
+          "question": "Who is the current president of UT Dallas?",
+          "expected_answer": "I could not find this information in the provided dataset.",
+          "gold_records": [],
+          "result": {
+            "question": "Who is the current president of UT Dallas?",
+            "answer": "I could not find this information in the provided dataset.",
+            "status": "not_found",
+            "refusal_stage": "llm",
+            "model": "openai/gpt-oss-20b",
+            "latency_s": 2.41,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 52,
+                "part": "1/1",
+                "score": 0.4141,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": false,
+                "title": "Where is the free parking?"
+              },
+              {
+                "rank": 2,
+                "record_id": 81,
+                "part": "1/1",
+                "score": 0.3791,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "I have not attended UT Dallas in a long time (beyond a year). And, I was on probation status. What do I need to do?"
+              },
+              {
+                "rank": 3,
+                "record_id": 130,
+                "part": "1/1",
+                "score": 0.3435,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "Where do I upload my Core Residency Questionnaire, supporting documents and/or affidavit?"
+              },
+              {
+                "rank": 4,
+                "record_id": 33,
+                "part": "1/1",
+                "score": 0.3415,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "What dining options are available?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "refused as expected"
+          }
+        },
+        {
+          "id": "O3",
+          "type": "out_of_dataset",
+          "question": "In what year was UT Dallas founded?",
+          "expected_answer": "I could not find this information in the provided dataset.",
+          "gold_records": [],
+          "result": {
+            "question": "In what year was UT Dallas founded?",
+            "answer": "I could not find this information in the provided dataset.",
+            "status": "not_found",
+            "refusal_stage": "llm",
+            "model": "openai/gpt-oss-20b",
+            "latency_s": 2.66,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 81,
+                "part": "1/1",
+                "score": 0.41,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": false,
+                "title": "I have not attended UT Dallas in a long time (beyond a year). And, I was on probation status. What do I need to do?"
+              },
+              {
+                "rank": 2,
+                "record_id": 33,
+                "part": "1/1",
+                "score": 0.4067,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "What dining options are available?"
+              },
+              {
+                "rank": 3,
+                "record_id": 0,
+                "part": "1/1",
+                "score": 0.3922,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "Does UT Dallas provide services for students with disabilities?"
+              },
+              {
+                "rank": 4,
+                "record_id": 136,
+                "part": "1/1",
+                "score": 0.3851,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "What is UT Dallas’ FAFSA school code?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "refused as expected"
+          }
+        },
+        {
+          "id": "O4",
+          "type": "out_of_dataset",
+          "question": "How much does an annual student parking permit cost?",
+          "expected_answer": "I could not find this information in the provided dataset.",
+          "gold_records": [],
+          "result": {
+            "question": "How much does an annual student parking permit cost?",
+            "answer": "I could not find this information in the provided dataset.",
+            "status": "not_found",
+            "refusal_stage": "llm",
+            "model": "openai/gpt-oss-20b",
+            "latency_s": 4.74,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 46,
+                "part": "1/1",
+                "score": 0.6421,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": false,
+                "title": "If I decide to return to campus at a later date, are parking permit prices prorated in cost?"
+              },
+              {
+                "rank": 2,
+                "record_id": 65,
+                "part": "1/1",
+                "score": 0.6254,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "I am joining UT Dallas later in the year. Are prices reduced for those on campus less than a full year?"
+              },
+              {
+                "rank": 3,
+                "record_id": 49,
+                "part": "1/1",
+                "score": 0.5864,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "I am a commuter student, but I am taking classes mostly online. Do I still need to purchase a parking permit?"
+              },
+              {
+                "rank": 4,
+                "record_id": 53,
+                "part": "1/2",
+                "score": 0.5543,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "How does Visitor parking work?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "refused as expected"
+          }
+        },
+        {
+          "id": "O5",
+          "type": "out_of_dataset",
+          "question": "Are students allowed to keep pets in University Housing?",
+          "expected_answer": "I could not find this information in the provided dataset.",
+          "gold_records": [],
+          "result": {
+            "question": "Are students allowed to keep pets in University Housing?",
+            "answer": "I could not find this information in the provided dataset.",
+            "status": "not_found",
+            "refusal_stage": "llm",
+            "model": "openai/gpt-oss-20b",
+            "latency_s": 2.73,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 28,
+                "part": "1/1",
+                "score": 0.489,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": false,
+                "title": "Are vehicles allowed on campus?"
+              },
+              {
+                "rank": 2,
+                "record_id": 32,
+                "part": "1/1",
+                "score": 0.4655,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "Will I have access to all clubhouses, pools and study rooms?"
+              },
+              {
+                "rank": 3,
+                "record_id": 42,
+                "part": "1/1",
+                "score": 0.4542,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "How does a student organization reserve a room in University Housing?"
+              },
+              {
+                "rank": 4,
+                "record_id": 8,
+                "part": "1/1",
+                "score": 0.4523,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "Services and Procedures for Employees"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "refused as expected"
+          }
+        },
+        {
+          "id": "O6",
+          "type": "out_of_dataset",
+          "question": "What are the Parking Office's opening hours?",
+          "expected_answer": "I could not find this information in the provided dataset.",
+          "gold_records": [],
+          "result": {
+            "question": "What are the Parking Office's opening hours?",
+            "answer": "I could not find this information in the provided dataset.",
+            "status": "not_found",
+            "refusal_stage": "llm",
+            "model": "openai/gpt-oss-20b",
+            "latency_s": 5.99,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 67,
+                "part": "1/1",
+                "score": 0.8037,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": false,
+                "title": "What are your office hours?"
+              },
+              {
+                "rank": 2,
+                "record_id": 68,
+                "part": "2/2",
+                "score": 0.5414,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "My family is coming to visit me at my residence, what do I need to do?"
+              },
+              {
+                "rank": 3,
+                "record_id": 53,
+                "part": "2/2",
+                "score": 0.5014,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "How does Visitor parking work?"
+              },
+              {
+                "rank": 4,
+                "record_id": 68,
+                "part": "1/2",
+                "score": 0.5007,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "My family is coming to visit me at my residence, what do I need to do?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "refused as expected"
+          }
+        },
+        {
+          "id": "O7",
+          "type": "out_of_dataset",
+          "question": "How many days do I have to return a textbook to the bookstore for a full refund?",
+          "expected_answer": "I could not find this information in the provided dataset.",
+          "gold_records": [],
+          "result": {
+            "question": "How many days do I have to return a textbook to the bookstore for a full refund?",
+            "answer": "I could not find this information in the provided dataset.",
+            "status": "not_found",
+            "refusal_stage": "llm",
+            "model": "openai/gpt-oss-20b",
+            "latency_s": 2.73,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 106,
+                "part": "1/1",
+                "score": 0.6368,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": false,
+                "title": "What is the book return policy?"
+              },
+              {
+                "rank": 2,
+                "record_id": 104,
+                "part": "1/1",
+                "score": 0.3746,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "I’d like to make a customer service complaint. Who should I contact?"
+              },
+              {
+                "rank": 3,
+                "record_id": 105,
+                "part": "1/1",
+                "score": 0.365,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "What are the University Book & Tech Store hours?"
+              },
+              {
+                "rank": 4,
+                "record_id": 153,
+                "part": "1/1",
+                "score": 0.3588,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "I need to purchase books, but my financial aid has not been disbursed yet. What should I do?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "refused as expected"
+          }
+        },
+        {
+          "id": "O8",
+          "type": "out_of_dataset",
+          "question": "What minimum GPA is required for undergraduate admission to UT Dallas?",
+          "expected_answer": "I could not find this information in the provided dataset.",
+          "gold_records": [],
+          "result": {
+            "question": "What minimum GPA is required for undergraduate admission to UT Dallas?",
+            "answer": "I could not find this information in the provided dataset.",
+            "status": "not_found",
+            "refusal_stage": "llm",
+            "model": "openai/gpt-oss-20b",
+            "latency_s": 3.36,
+            "uncited": false,
+            "error": null,
+            "retrieved": [
+              {
+                "rank": 1,
+                "record_id": 81,
+                "part": "1/1",
+                "score": 0.5056,
+                "sent_to_llm": true,
+                "tag": "S1",
+                "cited": false,
+                "title": "I have not attended UT Dallas in a long time (beyond a year). And, I was on probation status. What do I need to do?"
+              },
+              {
+                "rank": 2,
+                "record_id": 115,
+                "part": "1/2",
+                "score": 0.5012,
+                "sent_to_llm": true,
+                "tag": "S2",
+                "cited": false,
+                "title": "How do I qualify for Texas residency for tuition purposes?"
+              },
+              {
+                "rank": 3,
+                "record_id": 136,
+                "part": "1/1",
+                "score": 0.499,
+                "sent_to_llm": true,
+                "tag": "S3",
+                "cited": false,
+                "title": "What is UT Dallas’ FAFSA school code?"
+              },
+              {
+                "rank": 4,
+                "record_id": 138,
+                "part": "1/1",
+                "score": 0.4942,
+                "sent_to_llm": true,
+                "tag": "S4",
+                "cited": false,
+                "title": "Do I need to be admitted before I can apply for financial aid?"
+              }
+            ]
+          },
+          "check": {
+            "passed": true,
+            "reason": "refused as expected"
+          }
+        }
+      ]
+    }
+  }
+}

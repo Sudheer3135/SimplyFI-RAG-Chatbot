@@ -22,7 +22,9 @@ from rag.data_loader import (
     suggest_schema,
 )
 from rag.documents import build_chunks, split_into_windows
+from rag.keyword_index import KeywordIndex
 from rag.llm import (
+    rate_limit_message,
     GROUNDING_INSTRUCTION,
     SYSTEM_PROMPT,
     LLMResponse,
@@ -165,6 +167,10 @@ def test_extract_citations_in_order_without_duplicates():
 def test_answer_normalization():
     assert normalize_answer("Code 009741【S1】 and【S2†L1-L3】.") == "Code 009741[S1] and[S2]."
     assert normalize_answer("up to\u202f20\u202fminutes, non\u2011degree") == "up to 20 minutes, non-degree"
+    # Loose variants seen from gpt-oss: spaces, zero-width space, several tags in one bracket.
+    assert normalize_answer("A [ S1 ][ S2 ]. B [\u200bS3]. C [S1, S4].") == "A [S1][S2]. B [S3]. C [S1][S4]."
+    assert normalize_answer("Ravi (S1) and Vikram (S2, S3).") == "Ravi [S1] and Vikram [S2][S3]."
+    assert normalize_answer("See [1] and [Step 2] (Section 3).") == "See [1] and [Step 2] (Section 3)."
 
 
 class StubLLM:
@@ -211,3 +217,72 @@ def test_llm_refusal_is_normalized(pipeline):
 def test_uncited_answer_is_flagged(pipeline):
     result = pipeline.answer("Where is the Parking Office?", StubLLM("It is somewhere on campus."))
     assert result.status == "answered" and result.uncited
+
+
+# --- Uploaded datasets: column guessing, hybrid retrieval, whole-dataset context -------------
+CANDIDATES = pd.DataFrame({
+    "Name": ["Asha Verma", "Ravi Kumar", "Meena Iyer", "Vikram Singh"],
+    "Skills": ["Python, SQL, Power BI", "Java, Spring Boot, Docker", "PyTorch, NLP, FAISS", "Kubernetes, Docker"],
+    "Education": ["B.Tech Computer Science", "B.E. Information Technology", "M.Sc Data Science", "B.Tech Mechanical"],
+    "Experience (years)": ["2", "3", "1", "6"],
+})
+
+
+@pytest.fixture(scope="module")
+def upload_pipeline():
+    schema = suggest_schema(CANDIDATES)
+    records, _ = clean_dataset(CANDIDATES, schema)
+    return RAGPipeline.from_records(records, schema, "candidates.csv", hybrid=True)
+
+
+def test_key_value_csv_uses_first_column_as_label():
+    raw = pd.DataFrame({"Section": ["Name", "Skills", "Internship"],
+                        "Details": ["Kiran Rao", "Python, PyTorch", "ML Intern at Fabrikam Labs"]})
+    schema = suggest_schema(raw)
+    assert (schema.title_column, schema.content_columns) == ("Section", ("Details",))
+    chunk = build_chunks(clean_dataset(raw, schema)[0], schema)[2]
+    assert chunk.text == "Section: Internship\nDetails: ML Intern at Fabrikam Labs"
+
+
+def test_multi_column_rows_are_chunked_without_an_extra_label(upload_pipeline):
+    assert upload_pipeline.store.chunks[0].text == (
+        "Name: Asha Verma\nSkills: Python, SQL, Power BI\nEducation: B.Tech Computer Science\n"
+        "Experience (years): 2"
+    )
+
+
+def test_keyword_index_ignores_stopwords_and_common_terms():
+    index = KeywordIndex(["Skills: Docker", "Skills: Python", "Skills: Java"])
+    scores = index.scores("Who knows Docker skills?")
+    assert scores[0] > 0 and scores[1] == scores[2] == 0   # "skills" is in every chunk: not distinctive
+
+
+def test_hybrid_retrieval_finds_exact_keyword_matches(upload_pipeline):
+    hits = upload_pipeline.retrieve("Which candidate studied data science?", top_k=1)
+    assert hits[0].chunk.title == "Meena Iyer" and hits[0].keyword_score > 0
+    docker = {h.chunk.title for h in upload_pipeline.retrieve("Who knows Docker?", top_k=2)}
+    assert docker == {"Ravi Kumar", "Vikram Singh"}
+
+
+def test_small_dataset_is_sent_whole(upload_pipeline):
+    llm = StubLLM("Vikram Singh has the most experience, 6 years [S1].")
+    result = upload_pipeline.answer("Who has the most experience?", llm, top_k=2, min_similarity=0.9,
+                                    whole_dataset_max_words=2000)
+    assert result.whole_dataset and len(result.retrieved) == 4 and all(r.sent_to_llm for r in result.retrieved)
+    assert "every record of the dataset (4 records)" in llm.calls[0][1]
+
+
+def test_partial_context_is_flagged_to_the_llm(upload_pipeline):
+    llm = StubLLM("Ravi Kumar [S1].")
+    result = upload_pipeline.answer("Who knows Docker?", llm, top_k=2, whole_dataset_max_words=0)
+    assert not result.whole_dataset and len(result.retrieved) == 2
+    assert "NOT the whole dataset" in llm.calls[0][1]
+
+
+def test_rate_limit_message_is_readable_and_hides_account_details():
+    raw = ("Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in "
+           "organization `org_123` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198951, "
+           "Requested 1910. Please try again in 6m11.952s.'}}")
+    msg = rate_limit_message(raw, "openai/gpt-oss-120b")
+    assert "daily token limit" in msg and "about 6 minutes" in msg and "another model" in msg
+    assert "org_" not in msg

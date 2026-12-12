@@ -51,6 +51,10 @@ MIN_SIMILARITY = 0.30
 # CV records ("Name: ... Skills: ...") score lower than FAQ prose. The grounding
 # instruction to the LLM remains the main guard against unsupported answers.
 UPLOAD_MIN_SIMILARITY = 0.15
+# Uploads: reciprocal-rank-fusion constant for hybrid (FAISS + BM25) retrieval,
+# and the size up to which the whole dataset is sent to the LLM (about 2,700 tokens).
+RRF_K = 60
+UPLOAD_WHOLE_DATASET_MAX_WORDS = 2000
 
 # --- LLM (Groq) ---------------------------------------------------------------
 # Open-weight models served by Groq. Availability is checked at runtime against

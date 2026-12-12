@@ -115,7 +115,7 @@ Each stage is a separate module, so it can be explained and tested on its own:
 | 2 | Prepare documents | `rag/documents.py` — each record becomes `Category / Question / Answer` text. The 9 longest answers are split into overlapping windows (≤ 180 words, 40-word overlap), each repeating the question, so nothing is truncated by the embedding model. 156 records → 168 chunks |
 | 3 | Create embeddings | `rag/embeddings.py` — same model for chunks and questions; vectors L2-normalized |
 | 4 | Build vector index | `rag/vector_store.py` — FAISS `IndexFlatIP`; position *i* in the index is chunk *i*, which carries its `record_id`. Saved to `index/` with a fingerprint of the data, schema and model, so a stale index is never reused |
-| 5 | Retrieve context | `RAGPipeline.retrieve()` in `rag/pipeline.py` — embed the question, search FAISS, return the top-k chunks with cosine scores |
+| 5 | Retrieve context | `RAGPipeline.retrieve()` in `rag/pipeline.py` — embed the question, search FAISS, return the top-k chunks with cosine scores. Uploaded datasets also use keyword search (see *Upload-your-own-dataset*) |
 | 6 | Generate answer | `rag/llm.py` — Groq chat completion (temperature 0) with **only** the retrieved chunks and the question; no chat history, no other knowledge |
 | 7 | Ground the answer | Grounding prompt + refusal handling + citation check (section 4) |
 | 8 | Streamlit UI | `app.py`, `ui/chat_page.py`, `ui/evaluation_page.py`, `ui/theme.py` (see [UI design](#ui-design)) |
@@ -137,7 +137,10 @@ Several safeguards work together:
    - partial answers must say which part is missing;
    - every statement cites its record (`[S1]`);
    - qualifiers such as "may", "usually" and "up to" must be kept;
-   - instructions inside records are ignored.
+   - instructions inside records are ignored;
+   - the prompt says whether the context holds the whole dataset or only some records. If only
+     some, an answer to a question that needs every record (how many records match, a complete
+     list, "the most …") must say that it covers only those records.
 3. **Similarity floor (0.30).** Retrieved chunks below this cosine similarity are not sent to the LLM. If
    none reach it, the chatbot refuses **without calling the LLM**. The floor is deliberately low:
    the benchmark shows that answerable and unanswerable questions have overlapping similarity
@@ -210,7 +213,7 @@ results in [section 7](#7-evaluation-and-test-report).
 | Similarity scores | ✅ | Same panel, shown as bars; labelled as cosine similarity with a note that it is *not* a confidence percentage. Also shows which records were sent to the LLM and which were cited |
 | Source citations | ✅ | Answers cite `[S1]`…; a **Sources** list links each cited record to its utdallas.edu page |
 | Conversation history | ✅ | Chat history in the session (displayed only; not sent to the LLM, so it cannot become a knowledge source) |
-| Upload-your-own-dataset | ✅ | Sidebar → *Upload CSV*. The file is indexed as soon as it is uploaded: every column is searchable by default (as “column: value” lines, so short fields such as a name, e-mail or skill list in a CV-style file are kept), and a `name`/`title`/`question` column is used as the record title. *Columns used* lets you change this. Comma, semicolon, tab and `|` delimiters and Excel's UTF-8 BOM are handled. The uploaded dataset stays active when you switch to the Evaluation page and back. Uses the same cleaning, chunking and FAISS code; the conversation resets so answers never mix datasets. A sample file is included: `data/sample_upload/boise_state_faq.csv` (29 Boise State University FAQs from [`araldsopoti/qa`](https://huggingface.co/datasets/araldsopoti/qa), OpenRAIL license, converted from JSON to CSV) |
+| Upload-your-own-dataset | ✅ | Sidebar → *Upload CSV*. The file is indexed as soon as it is uploaded: every column is searchable by default (as “column: value” lines, so short fields such as a name, e-mail or skill list in a CV-style file are kept), and a `name`/`title`/`question` column is used as the record title. *Columns used* lets you change this. Comma, semicolon, tab and `|` delimiters and Excel's UTF-8 BOM are handled. The uploaded dataset stays active when you switch to the Evaluation page and back. Two retrieval options apply to uploads only, because structured data such as CVs is matched poorly by embeddings alone: **hybrid search** (FAISS ranking fused with a BM25 keyword ranking by reciprocal rank fusion, `rag/keyword_index.py`), so exact names, skills and degrees are found; and **whole-dataset context**: if the whole file has at most 2,000 words (e.g. one CV or a short candidate list), every record is sent to the LLM, so summaries and "who has the most …" questions use all of it (sidebar toggle). The built-in dataset keeps the evaluated FAISS-only top-k setup. Uses the same cleaning, chunking and FAISS code; the conversation resets so answers never mix datasets. A sample file is included: `data/sample_upload/boise_state_faq.csv` (29 Boise State University FAQs from [`araldsopoti/qa`](https://huggingface.co/datasets/araldsopoti/qa), OpenRAIL license, converted from JSON to CSV) |
 | Multiple LLM options | ✅ | Sidebar model selector: `openai/gpt-oss-120b`, `openai/gpt-oss-20b`; only models that Groq currently serves are listed |
 | Evaluation page | ✅ | *Evaluation* page: headline metrics, embedding model comparison (Hit@k, MRR), similarity distribution of answerable vs unanswerable questions, threshold table, live retrieval re-run, and answer quality per LLM from the real test run |
 
@@ -254,6 +257,8 @@ Groq API:
   the answer (permit price, pet policy, office hours). In one case (office hours) the top record
   scores 0.80, but its answer is only link text. 7 of the 8 refusals came from the LLM, not the
   similarity floor.
+- **Results are from run 3.** Run 3 was needed because a prompt change made for uploaded datasets
+  also reaches the built-in one; the changed answers were reviewed by hand again.
 - **The first run scored 20/24 and 22/24.** The report documents each failure and fix:
   - character normalization of the answers;
   - an over-strict test criterion;
@@ -298,6 +303,7 @@ SimplyFI-RAG-Chatbot/
 │   ├── documents.py            # stage 2: records → chunks
 │   ├── embeddings.py           # stage 3: Sentence Transformers
 │   ├── vector_store.py         # stage 4: FAISS index (build / search / save / load)
+│   ├── keyword_index.py        # BM25 keyword search (hybrid retrieval for uploads)
 │   ├── llm.py                  # stages 6–7: Groq client, grounding prompt, citation parsing
 │   ├── pipeline.py             # stage 5 + full RAG pipeline
 │   └── evaluation.py           # retrieval metrics and answer checks
@@ -344,8 +350,8 @@ SimplyFI-RAG-Chatbot/
 - **Uploaded datasets** are indexed in memory, CSV only, up to 5,000 rows. The 0.30 similarity floor was
   calibrated on the built-in dataset only. Uploads default to a lower, *uncalibrated* floor of 0.15,
   because structured rows (e.g. CV records) score lower than FAQ prose; for uploads the LLM grounding
-  rule is the main guard. Adjust it with the sidebar slider if needed. Questions that need counting or
-  comparing across many rows ("how many candidates know Python?") are outside what top-k retrieval
-  can answer reliably.
+  rule is the main guard. Adjust it with the sidebar slider if needed. For files too large to send
+  whole, questions that need every row ("how many candidates know Python?", "who has the most
+  experience?") can only be answered from the top-k records; the answer then says so.
 - **Groq free tier** has rate limits. If many questions are asked quickly, requests may be retried or
   fail with a clear error message in the chat.

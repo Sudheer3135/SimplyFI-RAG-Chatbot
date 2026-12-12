@@ -141,6 +141,10 @@ def suggest_schema(raw: pd.DataFrame) -> DatasetSchema:
         return values.empty or values.str.contains(_HTML).mean() < 0.5
 
     content = [c for c in columns if searchable(c)]
+    if title is None and len(content) == 2 and _is_key_column(raw[content[0]]):
+        # A two-column "Section, Details" / "Field, Value" layout, e.g. one CV
+        # written as rows: the first column labels the second.
+        title, content = content[0], content[1:]
     if not content:  # e.g. a one-column file: search that column
         content, title = [title or columns[0]], None if title == columns[0] else title
     return DatasetSchema(
@@ -149,8 +153,15 @@ def suggest_schema(raw: pd.DataFrame) -> DatasetSchema:
         category_column=category,
         source_column=source,
         title_label=title or "Title",
-        content_label=content[0] if len(content) == 1 else "Details",
+        # Several columns are written as "column: value" lines, which need no label.
+        content_label=content[0] if len(content) == 1 else "",
     )
+
+
+def _is_key_column(values: pd.Series) -> bool:
+    """Short, unique labels such as "Name", "Education", "Skills"."""
+    values = values.dropna().astype(str).str.strip()
+    return len(values) > 1 and values.is_unique and values.str.len().mean() <= 30
 
 
 def clean_dataset(raw: pd.DataFrame, schema: DatasetSchema) -> tuple[pd.DataFrame, CleaningReport]:

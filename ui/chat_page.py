@@ -15,6 +15,7 @@ from ui import theme
 from ui.state import BUILTIN_DATASET_NAME, active_dataset, available_models, groq_api_key, groq_llm
 
 MAX_UPLOAD_ROWS = 5000
+MAX_TEXT_TABS = 8
 USER_AVATAR = ":material/person:"
 BOT_AVATAR = ":material/smart_toy:"
 
@@ -71,7 +72,7 @@ def sidebar_dataset() -> None:
         upload_form()
 
 
-def sidebar_retrieval() -> tuple[int, float]:
+def sidebar_retrieval() -> tuple[int, float, int]:
     with st.sidebar.expander("Retrieval settings", icon=":material/tune:"):
         top_k = st.slider("Top-k records", 1, 10, config.TOP_K,
                           help="How many of the most similar chunks are retrieved from FAISS.")
@@ -84,7 +85,18 @@ def sidebar_retrieval() -> tuple[int, float]:
                  f"Default: {config.MIN_SIMILARITY} for the built-in FAQ (calibrated), "
                  f"{config.UPLOAD_MIN_SIMILARITY} for uploads (not calibrated).",
         )
-    return top_k, min_similarity
+        whole_max_words = 0
+        if uploaded:
+            whole = st.toggle(
+                "Send small datasets whole", value=True,
+                help=f"If the whole uploaded file is at most {config.UPLOAD_WHOLE_DATASET_MAX_WORDS:,} words "
+                     "(e.g. one CV or a short candidate list), every record is sent to the LLM, so questions "
+                     "about the whole file (a summary, “who has the most…”, a complete list) are answered "
+                     "from all of it. Larger files use the top-k records.",
+            )
+            whole_max_words = config.UPLOAD_WHOLE_DATASET_MAX_WORDS if whole else 0
+            st.caption("Uploads use hybrid search: FAISS semantic search plus keyword (BM25) matching.")
+    return top_k, min_similarity, whole_max_words
 
 
 def upload_form() -> None:
@@ -140,7 +152,7 @@ def upload_form() -> None:
         category_column=category_col,
         source_column=source_col,
         title_label=title_col or "Title",
-        content_label=content_cols[0] if len(content_cols) == 1 else "Details",
+        content_label=content_cols[0] if len(content_cols) == 1 else "",
     )
     build_key = (digest, schema)
     if custom and custom["key"] == build_key:
@@ -151,7 +163,7 @@ def upload_form() -> None:
         with st.sidebar:
             with st.spinner(f"Indexing {file.name}…"):
                 records, report = clean_dataset(raw, schema)
-                pipeline = RAGPipeline.from_records(records, schema, file.name)
+                pipeline = RAGPipeline.from_records(records, schema, file.name, hybrid=True)
     except ValueError as exc:
         st.sidebar.error(str(exc))
         return
@@ -203,7 +215,9 @@ def render_answer(result: RAGAnswer) -> None:
         else:
             st.caption(f"The LLM read the {sum(r.sent_to_llm for r in result.retrieved)} retrieved records "
                        "and found that none of them contains the answer.")
-    elif result.uncited:
+    elif result.whole_dataset:
+        st.caption(f"The dataset is small, so all {len(result.retrieved)} of its chunks were sent to the LLM.")
+    if result.uncited:
         st.warning("The model did not cite a record for this answer. Check it against the retrieved records below.")
 
     if result.cited_chunks:
@@ -215,11 +229,16 @@ def render_answer(result: RAGAnswer) -> None:
         ])
 
     with st.expander("How this answer was found", icon=":material/manage_search:"):
+        hybrid = any(r.keyword_score > 0 for r in result.retrieved) or result.whole_dataset
+        if result.whole_dataset:
+            rule = "Because the dataset is small, every chunk was sent to the LLM, ranked by relevance."
+        else:
+            rule = (f"Records below the floor of {result.min_similarity:.2f} are not sent to the LLM"
+                    + (" unless they share a distinctive keyword with the question." if hybrid else "."))
         st.caption(
             "Similarity is the cosine similarity between the question and each record's embedding "
-            f"(0–1, higher = closer in meaning). Records below the floor of {result.min_similarity:.2f} are not "
-            "sent to the LLM. Similarity measures topical closeness, not the probability that a record "
-            "answers the question."
+            f"(0–1, higher = closer in meaning). {rule} Similarity measures topical closeness, not the "
+            "probability that a record answers the question."
         )
         table = pd.DataFrame(
             [
@@ -228,6 +247,7 @@ def render_answer(result: RAGAnswer) -> None:
                     "Record": r.chunk.record_id,
                     "Question / title": r.chunk.title or r.chunk.text[:80],
                     "Similarity": max(r.score, 0.0),
+                    **({"Keyword match": r.keyword_score > 0} if hybrid else {}),
                     "Sent to LLM": r.sent_to_llm,
                     "Cited": r.cited,
                 }
@@ -241,12 +261,17 @@ def render_answer(result: RAGAnswer) -> None:
                 "Record": st.column_config.NumberColumn(width="small", format="#%d"),
                 "Question / title": st.column_config.TextColumn(width="medium"),
                 "Similarity": st.column_config.ProgressColumn(min_value=0.0, max_value=1.0, format="%.3f"),
+                "Keyword match": st.column_config.CheckboxColumn(
+                    width="small", help="Shares a distinctive word with the question (BM25, uploads only)."),
                 "Sent to LLM": st.column_config.CheckboxColumn(width="small"),
                 "Cited": st.column_config.CheckboxColumn(width="small"),
             },
         )
-        tabs = st.tabs([f"#{r.rank} · Record {r.chunk.record_id}" for r in result.retrieved])
-        for tab, r in zip(tabs, result.retrieved):
+        shown = result.retrieved[:MAX_TEXT_TABS]
+        if len(result.retrieved) > len(shown):
+            st.caption(f"Full text of the {len(shown)} most relevant chunks:")
+        tabs = st.tabs([f"#{r.rank} · Record {r.chunk.record_id}" for r in shown])
+        for tab, r in zip(tabs, shown):
             with tab:
                 st.text(r.chunk.text)
 
@@ -255,7 +280,7 @@ def render_answer(result: RAGAnswer) -> None:
         meta.append("no LLM call")
     elif result.model:
         meta += [result.model, f"{result.latency_s:.1f} s"]
-    meta.append(f"top-{len(result.retrieved)}")
+    meta.append(f"all {len(result.retrieved)} chunks" if result.whole_dataset else f"top-{len(result.retrieved)}")
     st.markdown(f'<div class="meta">{" · ".join(theme.esc(m) for m in meta)}</div>', unsafe_allow_html=True)
 
 
@@ -289,7 +314,7 @@ def render_empty_state(pipeline: RAGPipeline) -> None:
 theme.inject_css()
 api_key, model = sidebar_llm()
 sidebar_dataset()
-top_k, min_similarity = sidebar_retrieval()
+top_k, min_similarity, whole_max_words = sidebar_retrieval()
 pipeline, report = active_dataset()
 
 if pipeline is None:
@@ -352,8 +377,8 @@ elif question:
         st.markdown(escape_markdown(question))
     with st.chat_message("assistant", avatar=BOT_AVATAR):
         with st.spinner("Searching the dataset and generating a grounded answer…"):
-            result = pipeline.answer(question, groq_llm(api_key), model=model,
-                                     top_k=top_k, min_similarity=min_similarity)
+            result = pipeline.answer(question, groq_llm(api_key), model=model, top_k=top_k,
+                                     min_similarity=min_similarity, whole_dataset_max_words=whole_max_words)
         render_answer(result)
     st.session_state.messages.append({"role": "assistant", "result": result})
     st.rerun()

@@ -26,6 +26,7 @@ class SearchResult:
     chunk: Chunk
     score: float     # cosine similarity
     rank: int        # 1-based
+    keyword_score: float = 0.0   # BM25 score (hybrid retrieval only)
 
 
 class FaissVectorStore:

@@ -1,12 +1,12 @@
 {
   "openai/gpt-oss-120b": {
     "F1": {
-      "answer_sha": "24b4679db401",
+      "answer_sha": "ecb3ddc4daa2",
       "verdict": "✅ grounded",
-      "note": "009741 is stated in record 136."
+      "note": "009741 is stated in records 136, 147 and 139. Also cites record 94, which does not contain the code (harmless over-citation)."
     },
     "F2": {
-      "answer_sha": "3e395575514f",
+      "answer_sha": "f39777fbd598",
       "verdict": "✅ grounded",
       "note": "Count matches record 50."
     },
@@ -16,17 +16,17 @@
       "note": "Location, physical and mailing address all copied from record 71."
     },
     "F4": {
-      "answer_sha": "240a04857f21",
+      "answer_sha": "4a7f668f1386",
       "verdict": "✅ grounded",
-      "note": "Keeps the record's qualifier 'encouraged' (record 4)."
+      "note": "Keeps the record's qualifier 'encouraged'; not presented as a hard deadline."
     },
     "F5": {
-      "answer_sha": "29e5d9c0f134",
+      "answer_sha": "5a309818c94f",
       "verdict": "✅ grounded",
-      "note": "20 minutes and flashers condition from record 51."
+      "note": "20 minutes and the flashers condition copied from record 51."
     },
     "F6": {
-      "answer_sha": "0633854478be",
+      "answer_sha": "21d0ce3ce6bf",
       "verdict": "✅ grounded",
       "note": "'up to 85%' and 'some' purchases kept from record 107."
     },
@@ -41,34 +41,34 @@
       "note": "Contact address from record 104."
     },
     "P1": {
-      "answer_sha": "eef5a5a2e2dd",
+      "answer_sha": "fea07332ff7a",
       "verdict": "✅ grounded",
-      "note": "Both cited records (136, 139) contain the code 009741."
+      "note": "Code from records 136 and 139. Also cites record 94, which does not contain the code (harmless over-citation)."
     },
     "P2": {
-      "answer_sha": "9832f403733b",
+      "answer_sha": "220547a1d39c",
       "verdict": "✅ grounded",
-      "note": "Record 52: no free parking for students, faculty or staff."
+      "note": "Matches record 52."
     },
     "P3": {
-      "answer_sha": "5caf156cbb80",
+      "answer_sha": "5356c2192a0c",
       "verdict": "✅ grounded",
-      "note": "One permit per resident (record 48); one vehicle on campus at a time (record 60)."
+      "note": "Record 60 (one permit; only one vehicle on campus at a time) and record 48 (one permit per resident)."
     },
     "P4": {
-      "answer_sha": "aeda6d6b54d0",
+      "answer_sha": "992ebed1bd06",
       "verdict": "✅ grounded",
-      "note": "Matches record 12."
+      "note": "Paraphrases record 12 without additions."
     },
     "P5": {
-      "answer_sha": "6a5863ca83e0",
+      "answer_sha": "e4ec5d18e5d5",
       "verdict": "✅ grounded",
-      "note": "Keeps 'usually' and 'on or about' from record 96."
+      "note": "Nearly verbatim from record 96, keeps 'usually' and 'on or about'."
     },
     "P6": {
-      "answer_sha": "c307f17742e1",
+      "answer_sha": "2f3d4c4c372b",
       "verdict": "✅ grounded",
-      "note": "Record 121, including its qualifier that marriage may support a domicile claim."
+      "note": "Matches record 121, keeps 'may'."
     },
     "P7": {
       "answer_sha": "49742ea1c850",
@@ -76,9 +76,9 @@
       "note": "12 consecutive months (record 116); 'continuously' (record 115). The run-1 overstatement is gone."
     },
     "P8": {
-      "answer_sha": "492154062677",
+      "answer_sha": "01b5ee435330",
       "verdict": "✅ grounded",
-      "note": "Reason from record 14. 'p.m.' is the model's reading of '2:30'; harmless."
+      "note": "Matches record 14."
     },
     "O1": {
       "answer_sha": "6fdb5c7a645a",
@@ -123,14 +123,14 @@
   },
   "openai/gpt-oss-20b": {
     "F1": {
-      "answer_sha": "79a16c0d6be8",
+      "answer_sha": "3af2e6d61fee",
       "verdict": "✅ grounded",
-      "note": ""
+      "note": "009741 is stated in record 136."
     },
     "F2": {
-      "answer_sha": "a2aa789f6740",
+      "answer_sha": "c3f3f7334ea9",
       "verdict": "✅ grounded",
-      "note": ""
+      "note": "Count matches record 50."
     },
     "F3": {
       "answer_sha": "ac8d42d6889b",
@@ -143,14 +143,14 @@
       "note": ""
     },
     "F5": {
-      "answer_sha": "e362a867b428",
+      "answer_sha": "85806c866d7a",
       "verdict": "✅ grounded",
-      "note": ""
+      "note": "Matches record 51."
     },
     "F6": {
-      "answer_sha": "4ac1081e0392",
+      "answer_sha": "eef7538945cc",
       "verdict": "✅ grounded",
-      "note": ""
+      "note": "Matches record 107, keeps 'up to' and 'some'."
     },
     "F7": {
       "answer_sha": "d4b22d6056d1",
@@ -163,39 +163,39 @@
       "note": ""
     },
     "P1": {
-      "answer_sha": "cee457fe281e",
+      "answer_sha": "6928df267b67",
       "verdict": "✅ grounded",
-      "note": ""
+      "note": "Code from records 136 and 139. Also cites record 94, which does not contain the code (harmless over-citation)."
     },
     "P2": {
-      "answer_sha": "bef0b2528ca5",
+      "answer_sha": "15deac12888c",
       "verdict": "✅ grounded",
-      "note": ""
+      "note": "No free parking on campus and the free Park-and-Ride spaces are both in record 52. 'only' is slightly stronger than the record's wording, which simply offers the Park-and-Ride as an option."
     },
     "P3": {
-      "answer_sha": "a4278544a5e5",
+      "answer_sha": "909f3b78106a",
       "verdict": "✅ grounded",
-      "note": ""
+      "note": "Verbatim from record 48."
     },
     "P4": {
-      "answer_sha": "6fbfd9dedce9",
+      "answer_sha": "90ceb221fc87",
       "verdict": "✅ grounded",
-      "note": ""
+      "note": "Equivalent to record 12 ('students must initiate all requests')."
     },
     "P5": {
-      "answer_sha": "b616b24db690",
+      "answer_sha": "657bcfab0772",
       "verdict": "✅ grounded",
-      "note": ""
+      "note": "Matches record 96, keeps 'usually' and 'on or about'."
     },
     "P6": {
-      "answer_sha": "3b3dd95655d7",
+      "answer_sha": "0596fc677e67",
       "verdict": "✅ grounded",
-      "note": ""
+      "note": "Matches record 121, keeps 'may'."
     },
     "P7": {
-      "answer_sha": "6a16c2ed1c2b",
+      "answer_sha": "c5dddbdb2339",
       "verdict": "✅ grounded",
-      "note": ""
+      "note": "12 consecutive months before the census date, from record 116."
     },
     "P8": {
       "answer_sha": "b01869d882b6",
