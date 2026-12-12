@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import io
 import re
+import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -85,22 +86,39 @@ def read_csv(path_or_buffer) -> pd.DataFrame:
     else:
         data = Path(path_or_buffer).read_bytes()
     if isinstance(data, bytes):
-        try:
-            data = data.decode("utf-8-sig")
-        except UnicodeDecodeError:
-            data = data.decode("latin-1")
+        data = _decode(data)
     if not data.strip():
         raise ValueError("The file is empty.")
+    if "\x00" in data:
+        raise ValueError("This is not a text CSV file.")
 
-    df = pd.read_csv(io.StringIO(data), dtype=str, keep_default_na=True)
-    if df.shape[1] == 1:
-        header = data.lstrip().splitlines()[0]
-        for sep in (";", "\t", "|"):
-            if sep in header:
-                df = pd.read_csv(io.StringIO(data), dtype=str, keep_default_na=True, sep=sep)
-                break
+    # index_col=False: a row with an extra field must not silently turn the
+    # first column into the index.
+    options = dict(dtype=str, keep_default_na=True, index_col=False)
+    with warnings.catch_warnings():
+        # Expected while trying "," on a file that uses another delimiter.
+        warnings.simplefilter("ignore", pd.errors.ParserWarning)
+        df = pd.read_csv(io.StringIO(data), **options)
+        if df.shape[1] == 1:
+            header = data.lstrip().splitlines()[0]
+            for sep in (";", "\t", "|"):
+                if sep in header:
+                    df = pd.read_csv(io.StringIO(data), sep=sep, **options)
+                    break
     df.columns = [str(c).strip() for c in df.columns]
     return df
+
+
+def _decode(data: bytes) -> str:
+    if data.startswith(b"PK\x03\x04"):
+        raise ValueError("This looks like an Excel workbook (.xlsx). In Excel, use "
+                         "File → Save As → CSV, then upload the CSV file.")
+    if data.startswith((b"\xff\xfe", b"\xfe\xff")):  # UTF-16 (Excel "Unicode Text")
+        return data.decode("utf-16")
+    try:
+        return data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return data.decode("latin-1")
 
 
 _TITLE_NAMES = ("question", "title", "name", "full name", "candidate name", "candidate", "subject", "heading")

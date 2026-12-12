@@ -70,6 +70,7 @@ def test_clean_dataset_reports_missing_columns():
     b"\xef\xbb\xbfName,Skills\nAsha,\"Python, SQL\"\n",   # UTF-8 byte-order mark (Excel)
     b"Name;Skills\nAsha;Python, SQL\n",                     # semicolon-delimited export
     b"Name\tSkills\nAsha\tPython, SQL\n",
+    "Name\tSkills\nAsha\tPython, SQL\n".encode("utf-16"),   # Excel "Unicode Text"
 ])
 def test_read_csv_handles_common_spreadsheet_exports(raw):
     df = read_csv(io.BytesIO(raw))
@@ -77,9 +78,15 @@ def test_read_csv_handles_common_spreadsheet_exports(raw):
     assert df.iloc[0].tolist() == ["Asha", "Python, SQL"]
 
 
-def test_read_csv_rejects_empty_file():
+@pytest.mark.parametrize("raw", [b"  \n", b"PK\x03\x04 excel bytes", b"Name\x00,x\n"])
+def test_read_csv_rejects_empty_and_non_text_files(raw):
     with pytest.raises(ValueError):
-        read_csv(io.BytesIO(b"  \n"))
+        read_csv(io.BytesIO(raw))
+
+
+def test_read_csv_keeps_columns_when_a_row_has_an_extra_field():
+    df = read_csv(io.BytesIO(b"Name,Skills\nAsha,Python,extra\nRavi,Java\n"))
+    assert list(df.columns) == ["Name", "Skills"] and df["Name"].tolist() == ["Asha", "Ravi"]
 
 
 def test_suggest_schema_makes_every_field_searchable():
