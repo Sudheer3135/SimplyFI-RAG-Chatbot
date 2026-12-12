@@ -118,7 +118,7 @@ Each stage is a separate module, so it can be explained and tested on its own:
 | 5 | Retrieve context | `RAGPipeline.retrieve()` in `rag/pipeline.py` — embed the question, search FAISS, return the top-k chunks with cosine scores |
 | 6 | Generate answer | `rag/llm.py` — Groq chat completion (temperature 0) with **only** the retrieved chunks and the question; no chat history, no other knowledge |
 | 7 | Ground the answer | Grounding prompt + refusal handling + citation check (section 4) |
-| 8 | Streamlit UI | `app.py`, `ui/chat_page.py`, `ui/evaluation_page.py` |
+| 8 | Streamlit UI | `app.py`, `ui/chat_page.py`, `ui/evaluation_page.py`, `ui/theme.py` (see [UI design](#ui-design)) |
 | 9 | Test | `tests/test_rag.py` (unit), `evaluation/run_answer_eval.py` (end-to-end), `docs/TEST_REPORT.md` |
 
 ---
@@ -206,13 +206,30 @@ results in [section 7](#7-evaluation-and-test-report).
 
 | Bonus feature | Status | Where |
 |---|---|---|
-| Retrieved source rows | ✅ | Expander under each answer: rank, record id, chunk part, full chunk text |
-| Similarity scores | ✅ | Same table; labelled as cosine similarity with a note that it is *not* a confidence percentage |
+| Retrieved source rows | ✅ | *How this answer was found* panel under each answer: every retrieved record with its full chunk text (one tab per record) |
+| Similarity scores | ✅ | Same panel, shown as bars; labelled as cosine similarity with a note that it is *not* a confidence percentage. Also shows which records were sent to the LLM and which were cited |
 | Source citations | ✅ | Answers cite `[S1]`…; a **Sources** list links each cited record to its utdallas.edu page |
 | Conversation history | ✅ | Chat history in the session (displayed only; not sent to the LLM, so it cannot become a knowledge source) |
-| Upload-your-own-dataset | ✅ | Sidebar → *Upload your own CSV* → choose text/title/category/source columns → *Build index*. Uses the same cleaning, chunking and FAISS code; the conversation resets so answers never mix datasets. A sample file is included: `data/sample_upload/boise_state_faq.csv` (29 Boise State University FAQs from [`araldsopoti/qa`](https://huggingface.co/datasets/araldsopoti/qa), OpenRAIL license, converted from JSON to CSV) |
+| Upload-your-own-dataset | ✅ | Sidebar → *Upload CSV* → choose text/title/category/source columns → *Build index*. Uses the same cleaning, chunking and FAISS code; the conversation resets so answers never mix datasets. A sample file is included: `data/sample_upload/boise_state_faq.csv` (29 Boise State University FAQs from [`araldsopoti/qa`](https://huggingface.co/datasets/araldsopoti/qa), OpenRAIL license, converted from JSON to CSV) |
 | Multiple LLM options | ✅ | Sidebar model selector: `openai/gpt-oss-120b`, `openai/gpt-oss-20b`; only models that Groq currently serves are listed |
-| Evaluation page | ✅ | *Evaluation* page: embedding model comparison (Hit@k, MRR), similarity distribution of answerable vs unanswerable questions, threshold table, live retrieval re-run, and answer quality per LLM from the real test run |
+| Evaluation page | ✅ | *Evaluation* page: headline metrics, embedding model comparison (Hit@k, MRR), similarity distribution of answerable vs unanswerable questions, threshold table, live retrieval re-run, and answer quality per LLM from the real test run |
+
+### UI design
+
+The interface uses Streamlit's own theming (`.streamlit/config.toml`) plus a small style module
+(`ui/theme.py`). It aims to make the RAG process visible as well as usable:
+
+- **Status badge on every answer:** *Grounded · n sources* or *Not in the dataset*. A refusal also
+  says whether it came from the similarity floor (no LLM call) or from the LLM.
+- **Citation chips and source cards:** `[S1]` tags in the answer become chips, and each cited
+  record appears as a card linking to its utdallas.edu page.
+- **"How this answer was found":** similarity bars, *sent to LLM* / *cited* flags, and the full
+  text of every retrieved record.
+- **Empty state:** a 3-step explanation (Retrieve → Ground → Cite) and example questions,
+  including one the dataset cannot answer.
+- **Layout:** top navigation, a dark sidebar for settings (model, dataset, retrieval settings
+  under an expander), and a header that shrinks once the conversation starts.
+- **Escaping:** all dataset and model text is HTML-escaped before it is styled.
 
 ---
 
@@ -271,7 +288,10 @@ SimplyFI-RAG-Chatbot/
 ├── ui/
 │   ├── chat_page.py            # chat UI, sources, scores, dataset upload, model choice
 │   ├── evaluation_page.py      # retrieval + answer-quality evaluation page
+│   ├── theme.py                # header, step cards, citation chips, source cards (escaped HTML)
 │   └── state.py                # cached pipeline / Groq client, API key handling
+├── assets/                     # logo (SVG)
+├── .streamlit/config.toml      # theme: colours, fonts, sidebar
 ├── rag/
 │   ├── config.py               # all settings (models, top-k, floor, chunk size, refusal text)
 │   ├── data_loader.py          # stage 1: load + clean

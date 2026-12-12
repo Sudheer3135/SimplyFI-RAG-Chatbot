@@ -2,22 +2,25 @@
 
 from __future__ import annotations
 
-import re
-
 import pandas as pd
 import streamlit as st
 
 from rag import config
 from rag.data_loader import DatasetSchema, clean_dataset, read_csv
 from rag.pipeline import RAGAnswer, RAGPipeline
+from ui import theme
 from ui.state import BUILTIN_DATASET_NAME, active_dataset, available_models, groq_api_key, groq_llm
 
 MAX_UPLOAD_ROWS = 5000
+USER_AVATAR = ":material/person:"
+BOT_AVATAR = ":material/smart_toy:"
+
+# (icon, question, hint). The last one is deliberately not answerable from the dataset.
 EXAMPLE_QUESTIONS = [
-    "Where is the Parking Office located?",
-    "Can I take my accommodated exam at 2:30 p.m.?",
-    "Does marrying a Texas resident make me a Texas resident?",
-    "Who is the president of UT Dallas?",
+    (":material/local_parking:", "Where is the Parking Office located?", "Factual"),
+    (":material/edit_note:", "Can I start my accommodated exam at 2:30 p.m.?", "Paraphrased"),
+    (":material/home_work:", "Does marrying a Texas resident make me a Texas resident?", "Paraphrased"),
+    (":material/help:", "Who is the president of UT Dallas?", "Not in the dataset"),
 ]
 
 st.session_state.setdefault("messages", [])
@@ -29,62 +32,58 @@ def escape_markdown(text: str) -> str:
     return text.replace("$", "\\$")
 
 
-def format_answer(text: str) -> str:
-    # Put a space before citation tags glued to the previous word: "word[S1]" -> "word [S1]".
-    return escape_markdown(re.sub(r"(?<=[^\s\]])\[S(\d+)\]", r" [S\1]", text))
-
-
 # --- Sidebar -----------------------------------------------------------------------------
 def sidebar_llm() -> tuple[str | None, str | None]:
-    st.sidebar.subheader("Language model (Groq)")
+    st.sidebar.subheader("Language model", divider=False)
     api_key = groq_api_key()
     if not api_key:
+        theme.sidebar_status(False, "Groq API key missing")
         st.sidebar.text_input(
             "Groq API key", type="password", key="groq_api_key_input",
             help="Kept only in this browser session. Or set GROQ_API_KEY in a .env file.",
         )
         api_key = groq_api_key()
-    if not api_key:
-        st.sidebar.warning("Add a Groq API key to generate answers.")
-        return None, None
+        if not api_key:
+            return None, None
 
     models, error = available_models(api_key)
-    if error:
-        st.sidebar.error(error)
+    if error or not models:
+        theme.sidebar_status(False, "Groq unavailable")
+        st.sidebar.error(error or "None of the configured models is currently served by Groq.")
         return api_key, None
-    if not models:
-        st.sidebar.error("None of the configured models is currently served by Groq.")
-        return api_key, None
-    model = st.sidebar.selectbox("Model", models, help="Open-weight models currently served by Groq.")
+    theme.sidebar_status(True, f"Connected to Groq · {len(models)} models")
+    model = st.sidebar.selectbox("Model", models, help="Open-weight models currently served by Groq.",
+                                 label_visibility="collapsed")
     return api_key, model
 
 
-def sidebar_retrieval() -> tuple[int, float]:
-    st.sidebar.subheader("Retrieval")
-    top_k = st.sidebar.slider("Top-k records", 1, 10, config.TOP_K,
-                              help="How many of the most similar chunks are retrieved from FAISS.")
-    min_similarity = st.sidebar.slider(
-        "Similarity floor", 0.0, 0.8, config.MIN_SIMILARITY, 0.05,
-        help="Chunks below this cosine similarity are not sent to the LLM. "
-             "If none reach it, the chatbot refuses without calling the LLM.",
-    )
-    return top_k, min_similarity
-
-
 def sidebar_dataset() -> None:
-    st.sidebar.subheader("Dataset")
-    choice = st.sidebar.radio(
-        "Answer from", ["builtin", "upload"],
-        format_func=lambda c: f"Built-in: {BUILTIN_DATASET_NAME}" if c == "builtin" else "Upload your own CSV",
-        key="dataset_choice", label_visibility="collapsed",
+    st.sidebar.subheader("Dataset", divider=False)
+    choice = st.sidebar.segmented_control(
+        "Answer from", ["builtin", "upload"], key="dataset_choice", required=True,
+        format_func=lambda c: "Built-in FAQ" if c == "builtin" else "Upload CSV",
+        label_visibility="collapsed", width="stretch",
     )
     if choice == "upload":
         upload_form()
 
 
+def sidebar_retrieval() -> tuple[int, float]:
+    with st.sidebar.expander("Retrieval settings", icon=":material/tune:"):
+        top_k = st.slider("Top-k records", 1, 10, config.TOP_K,
+                          help="How many of the most similar chunks are retrieved from FAISS.")
+        min_similarity = st.slider(
+            "Similarity floor", 0.0, 0.8, config.MIN_SIMILARITY, 0.05,
+            help="Chunks below this cosine similarity are not sent to the LLM. "
+                 "If none reach it, the chatbot refuses without calling the LLM.",
+        )
+    return top_k, min_similarity
+
+
 def upload_form() -> None:
-    file = st.sidebar.file_uploader("CSV file", type=["csv"])
+    file = st.sidebar.file_uploader("CSV file", type=["csv"], label_visibility="collapsed")
     if file is None:
+        st.sidebar.caption("Upload any CSV with a text column, e.g. `data/sample_upload/boise_state_faq.csv`.")
         return
     raw = read_csv(file)
     if len(raw) > MAX_UPLOAD_ROWS:
@@ -93,13 +92,14 @@ def upload_form() -> None:
     columns = list(raw.columns)
     text_like = [c for c in columns if raw[c].dropna().astype(str).str.len().mean() > 20] or columns[:1]
     none = "(none)"
-    with st.sidebar.form("upload_schema"):
-        st.caption(f"{file.name}: {len(raw):,} rows, {len(columns)} columns")
+    with st.sidebar.form("upload_schema", border=False):
+        st.caption(f"{file.name} · {len(raw):,} rows · {len(columns)} columns")
         content_cols = st.multiselect("Text column(s) to answer from", columns, default=text_like[-1:])
         title_col = st.selectbox("Title / question column", [none] + columns)
         category_col = st.selectbox("Category column", [none] + columns)
         source_col = st.selectbox("Source / URL column", [none] + columns)
-        submitted = st.form_submit_button("Build index", type="primary")
+        submitted = st.form_submit_button("Build index", type="primary", icon=":material/bolt:",
+                                          width="stretch")
     if not submitted:
         return
     if not content_cols:
@@ -127,7 +127,7 @@ def upload_form() -> None:
 
 def sidebar_dataset_info(pipeline: RAGPipeline, report: dict) -> None:
     meta = pipeline.store.metadata
-    with st.sidebar.expander("Dataset & index details"):
+    with st.sidebar.expander("Dataset & index details", icon=":material/dataset:"):
         st.markdown(
             f"- **Records loaded:** {report['rows_loaded']}\n"
             f"- **Dropped (missing text):** {report['rows_missing_content']}\n"
@@ -139,103 +139,161 @@ def sidebar_dataset_info(pipeline: RAGPipeline, report: dict) -> None:
 
 
 # --- Answer rendering -----------------------------------------------------------------------
+def render_status(result: RAGAnswer) -> None:
+    if result.status == "answered":
+        n = len(result.cited_chunks)
+        if n:
+            st.badge(f"Grounded · {n} source{'s' if n > 1 else ''}", icon=":material/verified:", color="green")
+        else:
+            st.badge("Answered without a citation", icon=":material/warning:", color="orange")
+    elif result.status == "not_found":
+        st.badge("Not in the dataset", icon=":material/block:", color="orange")
+    else:
+        st.badge("Error", icon=":material/error:", color="red")
+
+
 def render_answer(result: RAGAnswer) -> None:
+    render_status(result)
     if result.status == "error":
         st.error(result.answer)
         return
 
-    st.markdown(format_answer(result.answer))
+    st.markdown(theme.answer_html(result.answer), unsafe_allow_html=True)
     if result.status == "not_found":
         if result.refusal_stage == "retrieval":
-            st.caption("No dataset record reached the similarity floor, so the LLM was not called.")
+            st.caption("No dataset record was similar enough to the question, so the LLM was not called.")
         else:
-            st.caption("The LLM read the retrieved records and found that they do not contain the answer.")
+            st.caption(f"The LLM read the {sum(r.sent_to_llm for r in result.retrieved)} retrieved records "
+                       "and found that none of them contains the answer.")
     elif result.uncited:
         st.warning("The model did not cite a record for this answer. Check it against the retrieved records below.")
 
     if result.cited_chunks:
-        st.markdown("**Sources**")
-        for item in result.cited_chunks:
-            c = item.chunk
-            link = f" · [source page]({c.source})" if c.source.startswith("http") else ""
-            title = f" — *{escape_markdown(c.title)}*" if c.title else ""
-            category = f" · {escape_markdown(c.category)}" if c.category != "Uncategorized" else ""
-            st.markdown(f"`S{item.tag}` Record #{c.record_id}{category}{title}{link}")
+        theme.source_cards([
+            {"tag": r.tag, "record_id": r.chunk.record_id,
+             "category": "" if r.chunk.category == "Uncategorized" else r.chunk.category,
+             "title": r.chunk.title, "url": r.chunk.source}
+            for r in result.cited_chunks
+        ])
 
-    with st.expander(f"Retrieved records and similarity scores (top {len(result.retrieved)})"):
+    with st.expander("How this answer was found", icon=":material/manage_search:"):
         st.caption(
-            "Score = cosine similarity between the question and the record embedding "
-            "(higher = closer in meaning). It measures topical similarity, not the probability "
-            "that the record answers the question."
+            "Similarity is the cosine similarity between the question and each record's embedding "
+            f"(0–1, higher = closer in meaning). Records below the floor of {result.min_similarity:.2f} are not "
+            "sent to the LLM. Similarity measures topical closeness, not the probability that a record "
+            "answers the question."
         )
         table = pd.DataFrame(
             [
                 {
-                    "Rank": r.rank,
                     "Tag": f"S{r.tag}" if r.tag else "–",
                     "Record": r.chunk.record_id,
-                    "Part": f"{r.chunk.part}/{r.chunk.parts}",
-                    "Similarity": round(r.score, 3),
+                    "Question / title": r.chunk.title or r.chunk.text[:80],
+                    "Similarity": max(r.score, 0.0),
                     "Sent to LLM": r.sent_to_llm,
                     "Cited": r.cited,
-                    "Question / title": r.chunk.title,
                 }
                 for r in result.retrieved
             ]
         )
-        st.dataframe(table, hide_index=True, width="stretch")
-        with st.container(height=260):
-            for r in result.retrieved:
-                st.markdown(f"**#{r.rank} · Record {r.chunk.record_id}** (similarity {r.score:.3f})")
+        st.dataframe(
+            table, hide_index=True, width="stretch",
+            column_config={
+                "Tag": st.column_config.TextColumn(width="small"),
+                "Record": st.column_config.NumberColumn(width="small", format="#%d"),
+                "Question / title": st.column_config.TextColumn(width="medium"),
+                "Similarity": st.column_config.ProgressColumn(min_value=0.0, max_value=1.0, format="%.3f"),
+                "Sent to LLM": st.column_config.CheckboxColumn(width="small"),
+                "Cited": st.column_config.CheckboxColumn(width="small"),
+            },
+        )
+        tabs = st.tabs([f"#{r.rank} · Record {r.chunk.record_id}" for r in result.retrieved])
+        for tab, r in zip(tabs, result.retrieved):
+            with tab:
                 st.text(r.chunk.text)
 
-    if result.model and result.refusal_stage != "retrieval":
-        st.caption(f"{result.model} · {result.latency_s:.1f} s")
+    meta = []
+    if result.refusal_stage == "retrieval":
+        meta.append("no LLM call")
+    elif result.model:
+        meta += [result.model, f"{result.latency_s:.1f} s"]
+    meta.append(f"top-{len(result.retrieved)}")
+    st.markdown(f'<div class="meta">{" · ".join(theme.esc(m) for m in meta)}</div>', unsafe_allow_html=True)
+
+
+def render_empty_state(pipeline: RAGPipeline) -> None:
+    theme.steps([
+        ("Retrieve", f"Your question is embedded and matched against {pipeline.store.metadata['chunks']} "
+                     "dataset chunks with FAISS semantic search."),
+        ("Ground", "Only the closest records are sent to the LLM, with strict instructions to use "
+                   "nothing else."),
+        ("Cite", "Every answer cites the records it came from. If none contains the answer, the "
+                 "chatbot says so."),
+    ])
+    if pipeline.dataset_name != BUILTIN_DATASET_NAME:
+        return
+    theme.section_label("Try a question")
+    with st.container(key="examples"):
+        rows = [EXAMPLE_QUESTIONS[:2], EXAMPLE_QUESTIONS[2:]]
+        for row in rows:
+            cols = st.columns(2)
+            for col, (icon, question, hint) in zip(cols, row):
+                if col.button(question, icon=icon, help=hint, width="stretch"):
+                    st.session_state.pending_question = question
+    st.caption("The last example is not covered by the dataset. Try it to see the chatbot refuse to guess.")
 
 
 # --- Page -----------------------------------------------------------------------------
+theme.inject_css()
 api_key, model = sidebar_llm()
-top_k, min_similarity = sidebar_retrieval()
 sidebar_dataset()
+top_k, min_similarity = sidebar_retrieval()
 pipeline, report = active_dataset()
 
-st.title("RAG Dataset Chatbot")
-
 if pipeline is None:
-    st.info("Upload a CSV file in the sidebar and click **Build index** to chat with your own dataset.")
+    theme.hero("Upload a dataset", "RAG Dataset Chatbot",
+               "Upload a CSV file in the sidebar and click <b>Build index</b> to chat with your own data.",
+               ["CSV upload", "FAISS index", "Grounded answers"])
     st.stop()
 
 sidebar_dataset_info(pipeline, report)
 st.sidebar.divider()
-if st.sidebar.button("Clear conversation", width="stretch"):
+if st.sidebar.button("New conversation", icon=":material/add_comment:", width="stretch"):
     st.session_state.messages = []
 st.sidebar.caption(
-    "Each question is answered independently from the retrieved records. "
-    "Earlier messages are shown for reference only and are never sent to the LLM."
+    "Each question is answered independently from the retrieved records. Earlier messages are shown "
+    "for reference only and are never sent to the LLM."
 )
 
 # A different dataset makes earlier answers misleading: start a fresh conversation.
 if st.session_state.get("active_fingerprint") != pipeline.fingerprint:
     if st.session_state.get("active_fingerprint") is not None:
         st.session_state.messages = []
-        st.toast(f"Switched to dataset: {pipeline.dataset_name}")
+        st.toast(f"Switched to dataset: {pipeline.dataset_name}", icon=":material/swap_horiz:")
     st.session_state.active_fingerprint = pipeline.fingerprint
 
-st.caption(
-    f"Answers come only from the **{pipeline.dataset_name}** dataset "
-    f"({report['rows_kept']} records). If the dataset does not contain the answer, the chatbot says: "
-    f"*\"{config.NOT_FOUND_MESSAGE}\"*"
+meta = pipeline.store.metadata
+theme.hero(
+    "Retrieval-Augmented Generation",
+    "RAG Dataset Chatbot",
+    f"Answers questions using only the <b>{theme.esc(pipeline.dataset_name)}</b> dataset, with citations. "
+    f"If the dataset doesn't contain the answer, it replies: "
+    f"<i>“{theme.esc(config.NOT_FOUND_MESSAGE)}”</i>",
+    [
+        f"{report['rows_kept']} records indexed",
+        f"{meta['chunks']} chunks · FAISS",
+        meta["embedding_model"].split("/")[-1],
+        model or "No LLM configured",
+    ],
+    compact=bool(st.session_state.messages),
 )
 
-if not st.session_state.messages and pipeline.dataset_name == BUILTIN_DATASET_NAME:
-    st.markdown("**Try a question:**")
-    columns = st.columns(len(EXAMPLE_QUESTIONS))
-    for column, example in zip(columns, EXAMPLE_QUESTIONS):
-        if column.button(example, width="stretch"):
-            st.session_state.pending_question = example
+if not st.session_state.messages:
+    render_empty_state(pipeline)
 
 for message in st.session_state.messages:
-    with st.chat_message(message["role"]):
+    avatar = USER_AVATAR if message["role"] == "user" else BOT_AVATAR
+    with st.chat_message(message["role"], avatar=avatar):
         if message["role"] == "user":
             st.markdown(escape_markdown(message["content"]))
         else:
@@ -248,11 +306,12 @@ if question and model is None:
     st.warning("Configure a Groq API key and model in the sidebar first.")
 elif question:
     st.session_state.messages.append({"role": "user", "content": question})
-    with st.chat_message("user"):
+    with st.chat_message("user", avatar=USER_AVATAR):
         st.markdown(escape_markdown(question))
-    with st.chat_message("assistant"):
+    with st.chat_message("assistant", avatar=BOT_AVATAR):
         with st.spinner("Searching the dataset and generating a grounded answer…"):
             result = pipeline.answer(question, groq_llm(api_key), model=model,
                                      top_k=top_k, min_similarity=min_similarity)
         render_answer(result)
     st.session_state.messages.append({"role": "assistant", "result": result})
+    st.rerun()

@@ -48,6 +48,7 @@ class RAGAnswer:
     refusal_stage: str | None = None   # "retrieval" | "llm" | None
     retrieved: list[RetrievedChunk] = field(default_factory=list)
     model: str | None = None
+    min_similarity: float = config.MIN_SIMILARITY
     latency_s: float = 0.0
     uncited: bool = False              # answered without citing any record
     error: str | None = None
@@ -161,7 +162,8 @@ class RAGPipeline:
                 context_items.append((item.tag, _chunk_header(hit.chunk), hit.chunk.text))
             retrieved.append(item)
 
-        result = RAGAnswer(question=question, answer="", status="", retrieved=retrieved, model=model)
+        result = RAGAnswer(question=question, answer="", status="", retrieved=retrieved, model=model,
+                           min_similarity=min_similarity)
 
         if not context_items:
             # Nothing in the dataset is even topically close: refuse without

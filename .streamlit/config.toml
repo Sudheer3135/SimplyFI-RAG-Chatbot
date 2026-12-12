@@ -4,5 +4,33 @@ headless = true
 [browser]
 gatherUsageStats = false
 
+[client]
+toolbarMode = "minimal"
+
 [theme]
-primaryColor = "#1f6feb"
+base = "light"
+primaryColor = "#4F46E5"
+backgroundColor = "#FBFBFD"
+secondaryBackgroundColor = "#F3F4F8"
+textColor = "#111827"
+borderColor = "#E5E7EB"
+linkColor = "#4338CA"
+linkUnderline = false
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+baseFontSize = 15
+baseRadius = "0.65rem"
+buttonRadius = "0.65rem"
+showWidgetBorder = true
+dataframeHeaderBackgroundColor = "#F3F4F8"
+chartCategoricalColors = ["#4F46E5", "#F59E0B", "#10B981", "#EF4444", "#0EA5E9"]
+
+[theme.sidebar]
+backgroundColor = "#0F172A"
+secondaryBackgroundColor = "#1E293B"
+textColor = "#E2E8F0"
+borderColor = "#334155"
+primaryColor = "#818CF8"
+linkColor = "#A5B4FC"
+codeBackgroundColor = "#1E293B"
