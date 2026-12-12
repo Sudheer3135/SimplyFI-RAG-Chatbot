@@ -7,6 +7,7 @@ FAQ dataset and any CSV a user uploads in the UI.
 
 from __future__ import annotations
 
+import io
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -72,13 +73,84 @@ def normalize_text(value: object) -> str:
 
 
 def read_csv(path_or_buffer) -> pd.DataFrame:
-    """Read a CSV as text columns. Falls back to Latin-1 for non-UTF-8 files."""
-    try:
-        return pd.read_csv(path_or_buffer, dtype=str, keep_default_na=True)
-    except UnicodeDecodeError:
+    """Read a CSV as text columns.
+
+    Handles what spreadsheet exports commonly produce: a UTF-8 byte-order
+    mark, Latin-1 encoding, and ';', tab or '|' delimiters.
+    """
+    if hasattr(path_or_buffer, "read"):
         if hasattr(path_or_buffer, "seek"):
             path_or_buffer.seek(0)
-        return pd.read_csv(path_or_buffer, dtype=str, keep_default_na=True, encoding="latin-1")
+        data = path_or_buffer.read()
+    else:
+        data = Path(path_or_buffer).read_bytes()
+    if isinstance(data, bytes):
+        try:
+            data = data.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            data = data.decode("latin-1")
+    if not data.strip():
+        raise ValueError("The file is empty.")
+
+    df = pd.read_csv(io.StringIO(data), dtype=str, keep_default_na=True)
+    if df.shape[1] == 1:
+        header = data.lstrip().splitlines()[0]
+        for sep in (";", "\t", "|"):
+            if sep in header:
+                df = pd.read_csv(io.StringIO(data), dtype=str, keep_default_na=True, sep=sep)
+                break
+    df.columns = [str(c).strip() for c in df.columns]
+    return df
+
+
+_TITLE_NAMES = ("question", "title", "name", "full name", "candidate name", "candidate", "subject", "heading")
+_CATEGORY_NAMES = ("category", "label", "topic", "type", "department")
+_SOURCE_NAMES = ("url", "link", "source", "website", "href")
+_HTML = re.compile(r"<\s*/?\s*[a-zA-Z][^>]*>")
+
+
+def _match_column(columns: list[str], names: tuple[str, ...]) -> str | None:
+    lowered = {c: c.lower().replace("_", " ").strip() for c in columns}
+    for name in names:  # exact names first, in order of preference
+        for col, low in lowered.items():
+            if low == name:
+                return col
+    return None
+
+
+def suggest_schema(raw: pd.DataFrame) -> DatasetSchema:
+    """Guess sensible column roles for an uploaded CSV.
+
+    Every column is searchable by default (written as "column: value"
+    lines), so facts in short columns such as a name, e-mail or skill list
+    are not lost. Excluded: pandas index columns, columns that are mostly
+    HTML markup, and the columns used as title, category or source, which
+    are added to each chunk separately.
+    """
+    columns = list(raw.columns)
+    title = _match_column(columns, _TITLE_NAMES)
+    category = _match_column(columns, _CATEGORY_NAMES)
+    source = _match_column(columns, _SOURCE_NAMES) or next(
+        (c for c in columns if raw[c].dropna().astype(str).str.match(r"https?://\S+$").mean() > 0.8), None
+    )
+
+    def searchable(col: str) -> bool:
+        if col in (title, category, source) or col.lower().startswith("unnamed:"):
+            return False
+        values = raw[col].dropna().astype(str)
+        return values.empty or values.str.contains(_HTML).mean() < 0.5
+
+    content = [c for c in columns if searchable(c)]
+    if not content:  # e.g. a one-column file: search that column
+        content, title = [title or columns[0]], None if title == columns[0] else title
+    return DatasetSchema(
+        content_columns=tuple(content),
+        title_column=title,
+        category_column=category,
+        source_column=source,
+        title_label=title or "Title",
+        content_label=content[0] if len(content) == 1 else "Details",
+    )
 
 
 def clean_dataset(raw: pd.DataFrame, schema: DatasetSchema) -> tuple[pd.DataFrame, CleaningReport]:

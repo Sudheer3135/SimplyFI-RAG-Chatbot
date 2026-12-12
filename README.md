@@ -210,7 +210,7 @@ results in [section 7](#7-evaluation-and-test-report).
 | Similarity scores | ✅ | Same panel, shown as bars; labelled as cosine similarity with a note that it is *not* a confidence percentage. Also shows which records were sent to the LLM and which were cited |
 | Source citations | ✅ | Answers cite `[S1]`…; a **Sources** list links each cited record to its utdallas.edu page |
 | Conversation history | ✅ | Chat history in the session (displayed only; not sent to the LLM, so it cannot become a knowledge source) |
-| Upload-your-own-dataset | ✅ | Sidebar → *Upload CSV* → choose text/title/category/source columns → *Build index*. Uses the same cleaning, chunking and FAISS code; the conversation resets so answers never mix datasets. A sample file is included: `data/sample_upload/boise_state_faq.csv` (29 Boise State University FAQs from [`araldsopoti/qa`](https://huggingface.co/datasets/araldsopoti/qa), OpenRAIL license, converted from JSON to CSV) |
+| Upload-your-own-dataset | ✅ | Sidebar → *Upload CSV*. The file is indexed as soon as it is uploaded: every column is searchable by default (as “column: value” lines, so short fields such as a name, e-mail or skill list in a CV-style file are kept), and a `name`/`title`/`question` column is used as the record title. *Columns used* lets you change this. Comma, semicolon, tab and `|` delimiters and Excel's UTF-8 BOM are handled. The uploaded dataset stays active when you switch to the Evaluation page and back. Uses the same cleaning, chunking and FAISS code; the conversation resets so answers never mix datasets. A sample file is included: `data/sample_upload/boise_state_faq.csv` (29 Boise State University FAQs from [`araldsopoti/qa`](https://huggingface.co/datasets/araldsopoti/qa), OpenRAIL license, converted from JSON to CSV) |
 | Multiple LLM options | ✅ | Sidebar model selector: `openai/gpt-oss-120b`, `openai/gpt-oss-20b`; only models that Groq currently serves are listed |
 | Evaluation page | ✅ | *Evaluation* page: headline metrics, embedding model comparison (Hit@k, MRR), similarity distribution of answerable vs unanswerable questions, threshold table, live retrieval re-run, and answer quality per LLM from the real test run |
 
@@ -341,7 +341,11 @@ SimplyFI-RAG-Chatbot/
   correct behaviour for every possible question.
 - **Evaluation scale.** 24 end-to-end tests and 44 retrieval queries are small samples. The automatic
   answer check is keyword-based, which is why every answer was also reviewed manually.
-- **Uploaded datasets** are indexed in memory, CSV only, up to 5,000 rows. The similarity floor was
-  calibrated on the built-in dataset and may need adjusting (sidebar slider) for other data.
+- **Uploaded datasets** are indexed in memory, CSV only, up to 5,000 rows. The 0.30 similarity floor was
+  calibrated on the built-in dataset only. Uploads default to a lower, *uncalibrated* floor of 0.15,
+  because structured rows (e.g. CV records) score lower than FAQ prose; for uploads the LLM grounding
+  rule is the main guard. Adjust it with the sidebar slider if needed. Questions that need counting or
+  comparing across many rows ("how many candidates know Python?") are outside what top-k retrieval
+  can answer reliably.
 - **Groq free tier** has rate limits. If many questions are asked quickly, requests may be retried or
   fail with a clear error message in the chat.

@@ -10,7 +10,17 @@ import pandas as pd
 import pytest
 
 from rag import config
-from rag.data_loader import UTD_FAQ_SCHEMA, DatasetSchema, clean_dataset, load_builtin_dataset, normalize_text
+import io
+
+from rag.data_loader import (
+    UTD_FAQ_SCHEMA,
+    DatasetSchema,
+    clean_dataset,
+    load_builtin_dataset,
+    normalize_text,
+    read_csv,
+    suggest_schema,
+)
 from rag.documents import build_chunks, split_into_windows
 from rag.llm import (
     GROUNDING_INSTRUCTION,
@@ -51,6 +61,41 @@ def test_clean_dataset_drops_missing_and_duplicates_and_keeps_record_ids():
 def test_clean_dataset_reports_missing_columns():
     with pytest.raises(ValueError, match="missing required column"):
         clean_dataset(pd.DataFrame({"q": ["x"]}), SCHEMA)
+
+
+@pytest.mark.parametrize("raw", [
+    b"Name,Skills\nAsha,\"Python, SQL\"\n",
+    b"\xef\xbb\xbfName,Skills\nAsha,\"Python, SQL\"\n",   # UTF-8 byte-order mark (Excel)
+    b"Name;Skills\nAsha;Python, SQL\n",                     # semicolon-delimited export
+    b"Name\tSkills\nAsha\tPython, SQL\n",
+])
+def test_read_csv_handles_common_spreadsheet_exports(raw):
+    df = read_csv(io.BytesIO(raw))
+    assert list(df.columns) == ["Name", "Skills"]
+    assert df.iloc[0].tolist() == ["Asha", "Python, SQL"]
+
+
+def test_read_csv_rejects_empty_file():
+    with pytest.raises(ValueError):
+        read_csv(io.BytesIO(b"  \n"))
+
+
+def test_suggest_schema_makes_every_field_searchable():
+    raw = pd.DataFrame({"Name": ["Asha"], "Email": ["a@example.com"], "Skills": ["Python"],
+                        "Profile URL": ["https://example.com"], "html": ["<div><p>x</p></div>"],
+                        "Unnamed: 0": ["0"]})
+    schema = suggest_schema(raw)
+    assert schema.title_column == "Name"
+    assert schema.content_columns == ("Email", "Skills")
+    records, _ = clean_dataset(raw, schema)
+    assert records.loc[0, "content"] == "Email: a@example.com\nSkills: Python"
+
+
+def test_suggest_schema_for_question_answer_and_single_column_files():
+    qa = suggest_schema(pd.DataFrame({"question": ["q"], "answer": ["a"]}))
+    assert (qa.title_column, qa.content_columns) == ("question", ("answer",))
+    single = suggest_schema(pd.DataFrame({"Name": ["Asha"]}))
+    assert (single.title_column, single.content_columns) == (None, ("Name",))
 
 
 def test_builtin_dataset_is_cleaned_as_documented():

@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import hashlib
+import io
+
 import pandas as pd
 import streamlit as st
 
 from rag import config
-from rag.data_loader import DatasetSchema, clean_dataset, read_csv
+from rag.data_loader import DatasetSchema, clean_dataset, read_csv, suggest_schema
 from rag.pipeline import RAGAnswer, RAGPipeline
 from ui import theme
 from ui.state import BUILTIN_DATASET_NAME, active_dataset, available_models, groq_api_key, groq_llm
@@ -72,57 +75,92 @@ def sidebar_retrieval() -> tuple[int, float]:
     with st.sidebar.expander("Retrieval settings", icon=":material/tune:"):
         top_k = st.slider("Top-k records", 1, 10, config.TOP_K,
                           help="How many of the most similar chunks are retrieved from FAISS.")
+        uploaded = st.session_state.get("dataset_choice") == "upload"
         min_similarity = st.slider(
-            "Similarity floor", 0.0, 0.8, config.MIN_SIMILARITY, 0.05,
+            "Similarity floor", 0.0, 0.8,
+            config.UPLOAD_MIN_SIMILARITY if uploaded else config.MIN_SIMILARITY, 0.05,
             help="Chunks below this cosine similarity are not sent to the LLM. "
-                 "If none reach it, the chatbot refuses without calling the LLM.",
+                 "If none reach it, the chatbot refuses without calling the LLM. "
+                 f"Default: {config.MIN_SIMILARITY} for the built-in FAQ (calibrated), "
+                 f"{config.UPLOAD_MIN_SIMILARITY} for uploads (not calibrated).",
         )
     return top_k, min_similarity
 
 
 def upload_form() -> None:
+    """Upload a CSV and index it straight away; column roles can be adjusted afterwards."""
     file = st.sidebar.file_uploader("CSV file", type=["csv"], label_visibility="collapsed")
+    custom = st.session_state.get("custom_dataset")
     if file is None:
-        st.sidebar.caption("Upload any CSV with a text column, e.g. `data/sample_upload/boise_state_faq.csv`.")
+        if custom:
+            st.sidebar.caption(f"Using **{custom['name']}**. Upload another CSV to replace it.")
+        else:
+            st.sidebar.caption("Upload any CSV with text columns, e.g. "
+                               "`data/sample_upload/boise_state_faq.csv`. It is indexed automatically.")
         return
-    raw = read_csv(file)
+
+    data = file.getvalue()
+    digest = hashlib.sha256(data).hexdigest()[:16]
+    try:
+        raw = read_csv(io.BytesIO(data))
+    except (ValueError, pd.errors.ParserError, pd.errors.EmptyDataError) as exc:
+        st.sidebar.error(f"Could not read {file.name} as a CSV file: {exc}")
+        return
+    if raw.empty:
+        st.sidebar.error(f"{file.name} has a header row but no data rows.")
+        return
     if len(raw) > MAX_UPLOAD_ROWS:
         st.sidebar.error(f"Please upload at most {MAX_UPLOAD_ROWS:,} rows (this file has {len(raw):,}).")
         return
+
     columns = list(raw.columns)
-    text_like = [c for c in columns if raw[c].dropna().astype(str).str.len().mean() > 20] or columns[:1]
+    guess = suggest_schema(raw)
     none = "(none)"
-    with st.sidebar.form("upload_schema", border=False):
-        st.caption(f"{file.name} · {len(raw):,} rows · {len(columns)} columns")
-        content_cols = st.multiselect("Text column(s) to answer from", columns, default=text_like[-1:])
-        title_col = st.selectbox("Title / question column", [none] + columns)
-        category_col = st.selectbox("Category column", [none] + columns)
-        source_col = st.selectbox("Source / URL column", [none] + columns)
-        submitted = st.form_submit_button("Build index", type="primary", icon=":material/bolt:",
-                                          width="stretch")
-    if not submitted:
-        return
+
+    def pick(label: str, guessed: str | None, role: str) -> str | None:
+        options = [none] + columns
+        value = st.selectbox(label, options, index=options.index(guessed or none), key=f"{role}_{digest}")
+        return None if value == none else value
+
+    # Widget keys include the file hash, so a new file starts from fresh guesses.
+    with st.sidebar.expander("Columns used", icon=":material/view_column:"):
+        content_cols = st.multiselect("Searchable column(s)", columns, default=list(guess.content_columns),
+                                      key=f"content_{digest}",
+                                      help="Every selected column is indexed as “column: value” lines.")
+        title_col = pick("Title / name column", guess.title_column, "title")
+        category_col = pick("Category column", guess.category_column, "category")
+        source_col = pick("Source / URL column", guess.source_column, "source")
     if not content_cols:
-        st.sidebar.error("Choose at least one text column.")
+        st.sidebar.error("Choose at least one searchable column under *Columns used*.")
         return
 
     schema = DatasetSchema(
         content_columns=tuple(content_cols),
-        title_column=None if title_col == none else title_col,
-        category_column=None if category_col == none else category_col,
-        source_column=None if source_col == none else source_col,
-        title_label=title_col if title_col != none else "Title",
-        content_label=content_cols[0] if len(content_cols) == 1 else "Content",
+        title_column=title_col,
+        category_column=category_col,
+        source_column=source_col,
+        title_label=title_col or "Title",
+        content_label=content_cols[0] if len(content_cols) == 1 else "Details",
     )
+    build_key = (digest, schema)
+    if custom and custom["key"] == build_key:
+        st.sidebar.success(f"**{file.name}** is indexed: {custom['report']['rows_kept']} records, "
+                           f"{custom['pipeline'].store.metadata['chunks']} chunks.", icon=":material/check_circle:")
+        return
     try:
-        with st.spinner("Cleaning the data and building a new FAISS index…"):
-            records, report = clean_dataset(raw, schema)
-            pipeline = RAGPipeline.from_records(records, schema, file.name)
+        with st.sidebar:
+            with st.spinner(f"Indexing {file.name}…"):
+                records, report = clean_dataset(raw, schema)
+                pipeline = RAGPipeline.from_records(records, schema, file.name)
     except ValueError as exc:
         st.sidebar.error(str(exc))
         return
-    st.session_state["custom_dataset"] = {"pipeline": pipeline, "report": report.as_dict()}
-    st.sidebar.success(f"Indexed {report.rows_kept} records ({pipeline.store.metadata['chunks']} chunks).")
+    st.session_state["custom_dataset"] = {
+        "pipeline": pipeline, "report": report.as_dict(), "key": build_key, "name": file.name,
+        "columns": ([title_col] if title_col else []) + list(content_cols),
+    }
+    st.sidebar.success(f"**{file.name}** is indexed: {report.rows_kept} records, "
+                       f"{pipeline.store.metadata['chunks']} chunks.", icon=":material/check_circle:")
 
 
 def sidebar_dataset_info(pipeline: RAGPipeline, report: dict) -> None:
@@ -231,6 +269,10 @@ def render_empty_state(pipeline: RAGPipeline) -> None:
                  "chatbot says so."),
     ])
     if pipeline.dataset_name != BUILTIN_DATASET_NAME:
+        custom = st.session_state.get("custom_dataset") or {}
+        cols = ", ".join(f"`{c}`" for c in custom.get("columns", []))
+        st.info(f"Answering from your upload **{pipeline.dataset_name}**. Searchable columns: {cols}. "
+                "Change them under *Columns used* in the sidebar.", icon=":material/upload_file:")
         return
     theme.section_label("Try a question")
     with st.container(key="examples"):
@@ -252,7 +294,7 @@ pipeline, report = active_dataset()
 
 if pipeline is None:
     theme.hero("Upload a dataset", "RAG Dataset Chatbot",
-               "Upload a CSV file in the sidebar and click <b>Build index</b> to chat with your own data.",
+               "Upload a CSV file in the sidebar. It is indexed automatically, then you can ask questions about it.",
                ["CSV upload", "FAISS index", "Grounded answers"])
     st.stop()
 

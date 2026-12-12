@@ -46,6 +46,11 @@ TOP_K = 4
 # the refusal is returned without an LLM call. Calibrated in
 # evaluation/calibrate_threshold.py; see README "Grounding".
 MIN_SIMILARITY = 0.30
+# Default floor for user-uploaded CSVs. Not calibrated (there are no labelled
+# questions for an arbitrary upload): it is lower because structured rows such as
+# CV records ("Name: ... Skills: ...") score lower than FAQ prose. The grounding
+# instruction to the LLM remains the main guard against unsupported answers.
+UPLOAD_MIN_SIMILARITY = 0.15
 
 # --- LLM (Groq) ---------------------------------------------------------------
 # Open-weight models served by Groq. Availability is checked at runtime against
