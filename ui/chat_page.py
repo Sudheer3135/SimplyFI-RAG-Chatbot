@@ -12,7 +12,7 @@ from rag import config
 from rag.data_loader import DatasetSchema, clean_dataset, read_csv, suggest_schema
 from rag.pipeline import RAGAnswer, RAGPipeline
 from ui import theme
-from ui.state import BUILTIN_DATASET_NAME, active_dataset, available_models, groq_api_key, groq_llm
+from ui.state import BUILTIN_DATASET_NAME, active_dataset, available_models, code_version, groq_api_key, groq_llm
 
 MAX_UPLOAD_ROWS = 5000
 MAX_TEXT_TABS = 8
@@ -28,6 +28,10 @@ EXAMPLE_QUESTIONS = [
 ]
 
 st.session_state.setdefault("messages", [])
+# Answers stored before a code update are objects of the old classes: start afresh.
+if st.session_state.get("code_version") != code_version():
+    st.session_state.messages = []
+    st.session_state.code_version = code_version()
 st.session_state.setdefault("dataset_choice", "builtin")
 
 
@@ -103,6 +107,8 @@ def upload_form() -> None:
     """Upload a CSV and index it straight away; column roles can be adjusted afterwards."""
     file = st.sidebar.file_uploader("CSV file", type=["csv"], label_visibility="collapsed")
     custom = st.session_state.get("custom_dataset")
+    if custom and custom.get("version") != code_version():
+        custom = None  # built by older code; it is discarded by active_dataset()
     if file is None:
         if custom:
             st.sidebar.caption(f"Using **{custom['name']}**. Upload another CSV to replace it.")
@@ -154,7 +160,7 @@ def upload_form() -> None:
         title_label=title_col or "Title",
         content_label=content_cols[0] if len(content_cols) == 1 else "",
     )
-    build_key = (digest, schema)
+    build_key = (digest, schema, code_version())
     if custom and custom["key"] == build_key:
         st.sidebar.success(f"**{file.name}** is indexed: {custom['report']['rows_kept']} records, "
                            f"{custom['pipeline'].store.metadata['chunks']} chunks.", icon=":material/check_circle:")
@@ -169,6 +175,7 @@ def upload_form() -> None:
         return
     st.session_state["custom_dataset"] = {
         "pipeline": pipeline, "report": report.as_dict(), "key": build_key, "name": file.name,
+        "version": code_version(),
         "columns": ([title_col] if title_col else []) + list(content_cols),
     }
     st.sidebar.success(f"**{file.name}** is indexed: {report.rows_kept} records, "
